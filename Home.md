@@ -1,1 +1,49 @@
-Welcome to the Mobile-UXSDK-Beta-iOS wiki!
+# UX SDK Overview
+
+# Widget Architecture
+
+UX SDK Beta Widgets are to be built in a Model View View Model architecture.  If you are not familiar with this architecture or need some refreshing here is a [reference](https://en.wikipedia.org/wiki/Model–view–viewmodel).
+
+For the purpose of our implementation we can view the SDK as the model and thus are mostly concerned with the implementations of the view model as well as view.
+
+## Widget Model
+
+In UX SDK Beta our view models are referred to as Widget Models, this is just a naming convention and as such they act as our view models.  The widget model's role is to collect the required data from the SDK and combine it or expose it in a useful way for the view to react.  To implement a widget model there are a couple steps that need to be followed:
+* Subclass DUXOSBaseWidgetModel
+* Import the following 3 headers:
+
+`
+#import "DUXOSBaseWidgetModel+Protected.h"
+#import "NSObject+DUXOSSDKBind.h" 
+#import "NSObject+DUXOSRKVOExtension.h"
+`
+
+* After this override the `- (void)inSetup` and `- (void)inCleanup` methods which are called as part of the lifecycle of the base widget models.  Inside of the inSetup method is where we will bind the widget model to the SDK and inCleanup is where we will unbind from the SDK.
+
+When exposing the public properties on the widget model that can be bound to it is important to make them readonly so that they can only be changed through the implementation rather than from the widget or outside sources.
+
+## Widget Model Binding
+
+In order to get the data from the SDK we created a BindSDKKey macro which takes in any DJI key and a property name and using the Objective C runtime unwraps and assigns the key's value to the property.  The majority of the work for key to value mapping is done in NSObject+DUXOSMapping if you are looking for who this works.  A sample binding inside of inSetup looks like this: BindSDKKey([DJIProductKey keyWithParam:DJIProductParamModelName],productName), where we are are binding the product name key to a NSString property.
+
+If after setting up all your bindings to SDK Keys you need to perform some cleanup on the data or combine the data from multiple keys to generate some state we have another bind macro called BindRKVOModel which takes in a target, selector, and comma separated list of properties that you want to bind to.  This macro binds to a list of properties and when any of them get updated the selector will be called. If you need to use the old value of the property inside of the selector have the selector take an argument of type DUXOSRKVOTransform which will tell you which property was updated as well as it's old value and new value.
+
+The last thing that needs to be done is inside of inCleanup we need to call UnBindSDK and UnBindRKVOModel(self).  This tears down the bindings we made and keeps our object from leaking.
+
+## Widgets
+
+When building the widget there are a couple things that you need to do as followed:
+* Subclass DUXOSBaseWidget
+* Import the following header: `#import "NSObject+DUXOSRKVOExtension.h"`
+
+Once this is done we can setup the widget to react to changes in the widget model.  In order for the widget model to function we need to call the DUXOSBaseWidgetModel's method -(void)setup.  This will trigger the widget model to call it's inSetup method.
+
+After this we need to bind our widget to the public properties of it's widget model.  To do this we use the BindRKVOModel macro as well. An example binding in our widget would look like this:  
+
+`BindRKVOModel(self.widgetModel, @selector(updateAPASImage), apasState);`
+
+The last thing the widget needs to do is tell the widget model when to cleanup so in viewDidDisappear we call the cleanup method on the widget model and the `UnBindRKVOModel(self.widgetModel)` macro in order to keep leaking from occurring.
+
+## Other Information
+
+We have categories for loading assets as well as colors and fonts.  When loading assets, using colors, or using fonts please use the values defined in the categories instead of the values from UIKit so we can standardize the appearance across UX SDK Beta.
