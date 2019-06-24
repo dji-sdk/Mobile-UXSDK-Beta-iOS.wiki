@@ -1,5 +1,17 @@
 # UX SDK Overview
 
+# UX SDK Framework Architecture
+
+UX SDK is separated into several sub-frameworks for better separation of concerns. These are: Core, Communication, and Widgets.
+
+UX SDK Core contains the main framework utilities and methods that call into the Mobile SDK, with the exception of widget models.
+
+UX SDK Communication contains intra-framework communication infrastructure.
+
+UX SDK Widgets contains widget and widget models as well as associated helper classes.
+
+During the beta period, some classes may be moved around as we evolve and refine the new UX SDK architecture. We look forward to your feedback on this initial structure and any subsequent changes.
+
 # Widget Architecture
 
 UX SDK Beta Widgets are to be built in a Model View View Model architecture.  If you are not familiar with this architecture or need some refreshing here is a [reference](https://en.wikipedia.org/wiki/Model–view–viewmodel).
