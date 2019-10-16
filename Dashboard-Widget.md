@@ -7,7 +7,7 @@ into a dashboard. It includes the [CompassWidget](https://github.com/dji-sdk/Mob
 [VerticalVelocityWidget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/wiki/Vertical-Velocity-Widget),
 and the [VPSWidget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/wiki/VPS-Widget).
 
-<img src="https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/blob/feature/dashboard-widget-wiki/Dashboard%20Widget%20Images/Dashboard%20Widget.gif" alt="DashboardWidget" width="655" height="120"/>
+[[Images/DashboardWidgetImages/DashboardWidget.gif | alt="DashboardWidget" | width=655px | height=120px ]]
 
 ## Usage
 
@@ -18,7 +18,7 @@ If creating the dashboard widget through code it can be added using the convenie
 which adds the widget the method is called on as a subview of the ViewController that is passed in as an argument. Following this add constraints to the widget using its `widgetSizeHint` property to determine width, height and aspect ratio constraints.
 
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
-![](https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/blob/feature/vision-widget-wiki/VisionWidgetImages/storyboard_init.png)
+[[Images/VisionWidgetImages/storyboard_init.png]]
 
 Following this make sure to change the class of the child view controller to be `DUXOSDashboardWidget`.  From here you can create the constraints on the container view using the Dashboard Widget's `widgetSizeHint` property.
 
