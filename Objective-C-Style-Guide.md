@@ -1,6 +1,6 @@
 ## Introduction
 
-This style guide outlines the coding conventions followed by the iOS team at DJI and any contributors. We welcome your feedback in [issues](https://github.com/dji-dev/Open-Source-UXSDK-iOS/issues) and [pull requests](https://github.com/dji-dev/Open-Source-UXSDK-iOS/pulls). This style guide is provided by [New York Times](https://github.com/nytimes/objective-c-style-guide/blob/master/README.md#conditionals).
+This style guide outlines the coding conventions followed by the iOS team at DJI and any contributors. We welcome your feedback in [issues](https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/issues) and [pull requests](https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/pulls). This style guide is provided by [New York Times](https://github.com/nytimes/objective-c-style-guide/blob/master/README.md#conditionals).
 
 
 ## Table of Contents
