@@ -2,13 +2,13 @@
 
 # UX SDK Framework Architecture
 
-UX SDK is separated into several sub-frameworks for better separation of concerns. These are: Core, Communication, and Widgets.
+UX SDK is separated into several sub-frameworks for better separation of concepts. These are: Core, Communication, and Widgets.
 
-UX SDK Core contains the main framework utilities and methods that call into the Mobile SDK, with the exception of widget models.
+* **UX SDK Core** contains the main framework utilities and methods that call into the Mobile SDK, with the exception of widget models.
 
-UX SDK Communication contains intra-framework communication infrastructure.
+* **UX SDK Communication** contains intra-framework communication infrastructure.
 
-UX SDK Widgets contains widget and widget models as well as associated helper classes.
+* **UX SDK Widgets** contains widget and widget models as well as associated helper classes.
 
 During the beta period, some classes may be moved around as we evolve and refine the new UX SDK architecture. We look forward to your feedback on this initial structure and any subsequent changes.
 
@@ -24,19 +24,19 @@ In UX SDK Beta our view models are referred to as Widget Models, this is just a 
 * Subclass DUXOSBaseWidgetModel
 * Import the following 3 headers:
 
-`
-#import "DUXOSBaseWidgetModel+Protected.h"
-#import "NSObject+DUXOSSDKBind.h" 
-#import "NSObject+DUXOSRKVOExtension.h"
-`
 
-* After this override the `- (void)inSetup` and `- (void)inCleanup` methods which are called as part of the lifecycle of the base widget models.  Inside of the inSetup method is where we will bind the widget model to the SDK and inCleanup is where we will unbind from the SDK.
+        #import "DUXOSBaseWidgetModel+Protected.h"
+        #import "NSObject+DUXOSSDKBind.h"
+        #import "NSObject+DUXOSRKVOExtension.h"
 
-When exposing the public properties on the widget model that can be bound to it is important to make them readonly so that they can only be changed through the implementation rather than from the widget or outside sources.
+
+* After this, override the `- (void)inSetup` and `- (void)inCleanup` methods, which are called as part of the lifecycle of the base widget models.  Inside of the inSetup method is where we will bind the widget model to the SDK and inCleanup is where we will unbind from the SDK.
+
+When exposing the public properties on the widget model that can be bound to it, it is important to make them readonly so that they can only be changed through the implementation rather than from the widget or outside sources.
 
 ## Widget Model Binding
 
-In order to get the data from the SDK we created a BindSDKKey macro which takes in any DJI key and a property name and using the Objective C runtime unwraps and assigns the key's value to the property.  The majority of the work for key to value mapping is done in NSObject+DUXOSMapping if you are looking for who this works.  A sample binding inside of inSetup looks like this: BindSDKKey([DJIProductKey keyWithParam:DJIProductParamModelName],productName), where we are are binding the product name key to a NSString property.
+In order to get the data from the SDK we created a BindSDKKey macro which takes in any DJI key and a property name - the Objective C runtime unwraps and assigns the key's value to the property.  The majority of the work for key to value mapping is done in NSObject+DUXOSMapping, if you are looking for how this works.  A sample binding inside of inSetup looks like this: BindSDKKey([DJIProductKey keyWithParam:DJIProductParamModelName],productName), where we are are binding the product name key to a NSString property.
 
 If after setting up all your bindings to SDK Keys you need to perform some cleanup on the data or combine the data from multiple keys to generate some state we have another bind macro called BindRKVOModel which takes in a target, selector, and comma separated list of properties that you want to bind to.  This macro binds to a list of properties and when any of them get updated the selector will be called. If you need to use the old value of the property inside of the selector have the selector take an argument of type DUXOSRKVOTransform which will tell you which property was updated as well as it's old value and new value.
 
