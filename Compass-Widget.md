@@ -24,9 +24,9 @@ If creating the widget through storyboard use the object library to drag a conta
 Following this make sure to change the class of the child view controller to be `DUXCompassWidget`.  From here you can create the constraints on the container view using the Compass Widget's `widgetSizeHint` property.
 
 # Customizations
-The compass widget supports customization of its notch, aircraft, vision cone, north, and home image icons. Additional customizations include changing the compass background, horizon, border and stroke colors. An example of a customized compass widget could look something like this:
+The compass widget supports customization of its notch, aircraft, vision cone, north, and home image icons. Additional customizations include changing the compass background, horizon, border and stroke colors. 
 
-To get this effect we would use the following code:
+Try to get a different effect using the following code:
 
 ### Swift
 ```swift
