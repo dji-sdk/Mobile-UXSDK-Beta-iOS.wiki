@@ -18,7 +18,7 @@ If creating the widget through storyboard use the object library to drag a conta
 Following this make sure to change the class of the child view controller to be `DUXVPSWidget`.  From here you can create the constraints on the container view using the VPS Widget's `widgetSizeHint` property.
 
 # Customizations
-The VPS widget supports customization of its disabled, danger, and normal font colors, and its image icons for specific statuses.
+The VPS widget supports customization of its disabled, danger, and normal font colors; and image icons for specific statuses.
 
 To get this effect we would use the following code:
 
