@@ -1,5 +1,5 @@
 # Map Widget
-The Map widget displays the current aircraft's data as well as other relevant location data on on top of a map view. This includes aircraft location, home location, aircraft trail path, aircraft heading, aircraft path to home and No Fly Zones.  Here is an example of what the map widget looks like.
+The Map widget displays the current aircraft's data, as well as other relevant location data on top of a map view. This includes aircraft location, home location, aircraft trail path, aircraft heading, aircraft path to home and No Fly Zones.  Here is an example of what the map widget looks like.
 
 [[/Images/MapWidgetImages/MapScreenshot.png]]
 
@@ -9,13 +9,13 @@ The map widget has a modularized architecture to better manage complexity, testa
 
 A brief overview of the components is below.
 
-DUXDataProvider is the class that is responsible for interfacing with DJIFlyZoneManager. For better separation of concerns, expose any additional DJIFlyZoneManager functionality to the rest of the map widget only via DUXDataProvider.
+DUXDataProvider is the class that is responsible for interfacing with DJIFlyZoneManager. For better separation of concepts, expose any additional DJIFlyZoneManager functionality to the rest of the map widget only via DUXDataProvider.
 
 DUXAnnotationProvider and DUXOverlayProvider handle the conversion of fly zone data into drawable map objects.
 
 DUXMapRenderer is responsible for handling MKMapView callbacks, and generating views from the drawable map objects.
 
-The map widget includes custom classes for fly zone overlays, annotations. In general overlays need to conform to MapKit `MKOverlay` protocol, and annotations to `MKAnnotation` protocol. We do not currently support custom annotations or overlays, but instead will expose methods to customize specific visual properties of those items.
+The map widget includes custom classes for fly zone overlays and annotations. In general overlays need to conform to MapKit `MKOverlay` protocol, and annotations to `MKAnnotation` protocol. We do not currently support custom annotations or overlays, but instead will expose methods to customize specific visual properties of those items.
 
 ## Usage
 
@@ -26,7 +26,7 @@ If creating the map widget through code it can be added using the convenience me
 which adds the widget the method is called on as a subview of the ViewController that is passed in as an argument. Following this add constraints to the widget using it's `widgetSizeHint` property to determine width, height and aspect ratio constraints.
 
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
-[[Images/BatteryWidgetImage/storyboard_init.png]
+[[Images/VisionWidgetImages/storyboard_init.png]]
 
 Following this make sure to change the class of the child view controller to be `DUXMapWidget`.  From here you can create the constraints on the container view using the Map Widget's `widgetSizeHint` property.
 
