@@ -16,7 +16,7 @@
     * [[Compass | Compass-Widget]]
     * [[Altitude | Altitude-Widget]]
     * [[Home Distance  | Home-Distance-Widget]]
-    * [[Distance RC | RC-Distance-Widget]]
+    * [[RC Distance | RC-Distance-Widget]]
     * [[Horizontal Velocity | Horizontal-Velocity-Widget]]
     * [[Vertical Velocity | Vertical-Velocity-Widget]]
     * [[VPS | VPS-Widget]]
