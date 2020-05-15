@@ -1,5 +1,5 @@
 The compass widget aggregates the attitude and location data received from the aircraft into one widget.
-This includes the following - 
+This includes the following -
 * Position of the aircraft relative to the pilot
 * Distance of the aircraft from the pilot
 * Heading of the aircraft relative to the pilot
@@ -21,10 +21,10 @@ which adds the widget the method is called on as a subview of the ViewController
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/VisionWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXCompassWidget`.  From here you can create the constraints on the container view using the Compass Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaCompassWidget`.  From here you can create the constraints on the container view using the Compass Widget's `widgetSizeHint` property.
 
 # Customizations
-The compass widget supports customization of its notch, aircraft, vision cone, north, and home image icons. Additional customizations include changing the compass background, horizon, border and stroke colors. 
+The compass widget supports customization of its notch, aircraft, vision cone, north, and home image icons. Additional customizations include changing the compass background, horizon, border and stroke colors.
 
 Try to get a different effect using the following code:
 
@@ -58,7 +58,7 @@ compassWidget.strokeColor = [UIColor greenColor];
 ```
 
 ### Full list of properties
-<details> 
+<details>
 <summary markdown="span">List of the customizable properties</summary>
 
 * `compassBackgroundColor` - Current background color of the compass.

@@ -1,11 +1,34 @@
 
-The battery widget is used to monitor the state of the Aircraft's battery or batteries.  It has multiple different appearances based on the type of product that is connected as well as the level of the battery.
+The battery widget is used to monitor the state of the Aircraft's battery or batteries. It has multiple  appearances based on the type of product connected as well as the status of the battery.
 
-### Single Battery or Battery Aggregation View
-[[Images/BatteryWidgetImages/BatteryNoCustomization.png]]
+Battery states are as follows:
+* `DUXBetaBatteryStatusNormal`- The battery is operating correctly and is safe to fly.
+* `DUXBetaBatteryStatusWarningLevel1` - The battery level is below the threshold for returning home.
+* `DUXBetaBatteryStatusWarningLevel2` - The battery level is below the threshold for landing immediately.
+* `DUXBetaBatteryStatusOverheating` - The battery temperature is above a safe threshold.
+* `DUXBetaBatteryStatusError`- The battery has an issue.
+* `DUXBetaBatteryStatusUnknown` - The state of the battery is not known (or is currently being loaded).
 
-### Dual Battery View
-[[Images/BatteryWidgetImages/dualbattery.png]]
+#### Unknown State / Initialization / Disconnect
+[[/Images/BatteryWidgetImages/BatteryDisconnected.png|Disconneccted|width=120px]]
+#### Normal
+[[/Images/BatteryWidgetImages/SingleBatteryNormal.png|Single Battery Normal|width=120px]]
+#### Low Battery / Warning Level 1
+[[/Images/BatteryWidgetImages/SingleBatteryLevel1.png|Single Battery Warning Level 1|width=120px]]
+#### Low Battery / Warning Level 2
+[[/Images/BatteryWidgetImages/SingleBatteryLevel2.png|Single Battery Warning Level 2|width=120px]]
+#### Battery Error
+[[/Images/BatteryWidgetImages/SingleBatteryError.png|Single Battery Error|width=120px]]
+#### Overheating
+[[/Images/BatteryWidgetImages/SingleBatteryOverheating.png|Single Battery Overheating|width=120px]]
+#### Normal
+[[/Images/BatteryWidgetImages/DualBatteryNormal.png|Dual Battery Normal|width=120px]]
+#### Low Battery / Warning Level 1
+[[/Images/BatteryWidgetImages/DualBatteryLevel1.png|Dual Battery Level 1 |width=120px]]
+#### Low Battery / Warning Level 2
+[[/Images/BatteryWidgetImages/DualBatteryLevel2.png|Dual Battery Warning Level 2|width=120px]]
+#### Overheating
+[[/Images/BatteryWidgetImages/DualBatteryOverheating.png|Dual Battery Overheating|width=120px]]
 
 ## Usage
 
@@ -13,40 +36,14 @@ If creating the battery widget through code it can be added using the convenienc
 ```objective-c
 - (void)installInViewController:(nullable UIViewController *)viewController
 ```
-which adds the widget the method is called on as a subview of the ViewController that is passed in as an argument. Following this add constraints to the widget using it's `widgetSizeHint` property to determine width, height and aspect ratio constraints.
 
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/BatteryWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXBatteryWidget`.  From here you can create the constraints on the container view using the Battery Widget's `widgetSizeHint` property.
-
-## Battery Widget Display States
-The Battery Widget uses the `DUXBatteryWidgetDisplayState` enum to describe the different possible states the Battery Widget can be in.  They are:
-
-* `DUXBatteryWidgetDisplayStateSingleBattery`
-* `DUXBatteryWidgetDisplayStateDualBattery`
-
-Using these enum values as well as the `widgetDisplayState` property you can determine if the widget is in the single battery state or dual battery state.
-
-## Responding to Changes In The Display State
-
-The two different display state's layouts are designed at different aspect ratios so when configuring your constraints on the battery widget it is important to implement the Battery Widget's delegate method `- (void)batteryWidgetChangedDisplayState:(DUXBatteryWidgetDisplayState)newState;`.  In your implementation of the delegate method you should update your constraints on the battery widget to reflect the widget's current `widgetSizeHint`'s new value.
-
-## BatteryStatus States
-
-The Battery Widget uses the `DUXBatteryStatus` enum to describe the different possible states the battery or batteries can be in.  They are:
-
-* `DUXBatteryStatusNormal`
-* `DUXBatteryStatusWarningLevel1`
-* `DUXBatteryStatusWarningLevel2`
-* `DUXBatteryStatusError`
-* `DUXBatteryStatusOverheating`
-* `DUXBatteryStatusUnknown`
-
-Using these enum values it is possible to customize the battery widget's appearance for each of these states.
+Following this make sure to change the class of the child view controller to be `DUXBetaBatteryWidget`.  From here you can create the constraints on the container view using the Battery Widget's `widgetSizeHint` property. You can also implement the Battery Widget's delegate method `- (void)batteryWidgetChangedDisplayState:(DUXBetaBatteryWidgetDisplayState)newState;` to get update constraints when the widget changes state.
 
 ## Customizations
-The Battery Widget supports customization of it's icon as well as text.  An example of a customized battery widget showing the battery is in a normal state could look something like this.
+The Battery Widget supports customization of its icon as well as text.  An example of a customized battery widget showing the battery is in a normal state could look something like this:
 
 [[Images/BatteryWidgetImages/BatteryCustomization.png]]
 
@@ -60,23 +57,49 @@ batteryWidget.setImage(UIImage.init(named: "Test")!, forSingleBatteryStatus: .no
 
 ###  Objective C
 ```objective-c
-[batteryWidget setColor:UIColor.greenColor forBatteryStatus:DUXBatteryStatusNormal]
-[batteryWidget setImage[UIImage imageNamed:@"Test"] forSingleBatteryStatus:DUXBatteryStatusNormal]
+[batteryWidget setColor:UIColor.greenColor forBatteryStatus:DUXBetaBatteryStatusNormal];
+[batteryWidget setImage[UIImage imageNamed:@"Test"] forSingleBatteryStatus:DUXBetaBatteryStatusNormal];
 ```
 
 The widget can be customized by the user to serve their purpose and theme with the following methods and properties:
-* `- (void)setColor:(UIColor *)color forBatteryStatus:(DUXBatteryStatus)batteryStatus;` Updates the color of the battery widget for the desired battery status.
 
-* `- (UIColor *)getColorForBatteryStatus:(DUXBatteryStatus)batteryStatus;` Get the current color for the desired battery status.
+### Full list of methods and properties
 
-* `- (void)setImage:(UIImage *)image forSingleBatteryStatus:(DUXBatteryStatus)batteryStatus;` Updates the image of the battery widget when it is displaying a single battery's information.
+<details>
+<summary markdown="span">List of customization methods and properties</summary>
 
-* `- (UIImage *)getImageForSingleBatteryStatus:(DUXBatteryStatus)batteryStatus;` Get the current image for when the widget is displaying a single battery's information.
+* `- (void)setVoltageColor:(UIColor *)color forBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Set the color of the battery widget voltage text for the battery status.
 
-* `- (void)setImage:(UIImage *)image forDualBatteryStatus:(DUXBatteryStatus)batteryStatus;` Updates the image of the battery widget when it is displaying dual battery information.
+* `- (void)setPercentageColor:(UIColor *)color forBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Set the color of the battery widget percentage text for the battery status.
 
-* `- (UIImage *)getImageForDualBatteryStatus:(DUXBatteryStatus)batteryStatus;` Get the current image for when the widget is displaying a dual battery information.
+* `- (UIColor *)getPercentageColorForBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Get the color of the battery widget percentage text for the battery status.
 
-* `@property (nonatomic, strong) UIFont *percentageFont;` The font for the battery percentage.
+* `- (UIColor *)getVoltageColorForBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Get the current color for the battery status.
 
-* `@property (nonatomic, strong) UIFont *voltageFont;` The font for the battery voltage.
+* `- (void)setImage:(UIImage *)image forSingleBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Set the image of the battery widget when it is displaying a single battery's information.
+
+* `- (UIImage *)getImageForSingleBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Get the current image for when the widget is displaying a single battery's information.
+
+* `- (void)setImage:(UIImage *)image forDualBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Set the image of the battery widget when it is displaying dual battery information.
+
+* `- (UIImage *)getImageForDualBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Get the current image for when the widget is displaying a dual battery information.
+
+* `- (void)setTintColor:(UIColor *)color forBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Set the tint color for the widget icon for the battery status.
+
+* `- (UIColor *)getTintColorForBatteryStatus:(DUXBetaBatteryStatus)batteryStatus;` Get the tint color for the widget icon for the battery status.
+
+* `@property (nonatomic, strong) UIFont *percentageFontSingle;` The font for the battery percentage in single battery state.
+
+* `@property (nonatomic, strong) UIFont *percentageFontDual;` The font for the battery percentage in dual battery state.
+
+* `@property (nonatomic, strong) UIFont *voltageFontDual;` The font for the battery voltage in dual battery state.
+
+</details>
+
+### Hooks
+The widget provides hooks for users to add functionality based on state changes in the widget. The Battery Widget provides the following hooks:
+1. `DUXBetaBatteryWidgetModelState` - Provides hooks for events received by the widget from the widget model.
+  * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
+  * `+ (instancetype)batteryStateUpdate:(DUXBetaBatteryState *)batteryState;` - Event when the battery widget state changes.
+2. `DUXBetaBatteryWidgetUIState` - Provides hooks for events received by the widget from user interactions.
+  * `+ (instancetype)widgetTap;` - Event when user taps the widget.

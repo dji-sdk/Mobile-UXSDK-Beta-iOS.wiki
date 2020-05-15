@@ -2,7 +2,7 @@
 All work on the open source UXSDK-iOS happens directly on GitHub. Both core team members and external contributors send pull requests which go through the same review process. _**Note:** The core team is already working on the legacy widgets and panels._
 
 # Objective-C Style Guide
-All contributors must follow this [style guide](https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/wiki/Objective-C-Style-Guide).
+All contributors must follow this [style guide](https://github.com/dji-sdk/Open-Source-UXSDK-iOS/wiki/Objective-C-Style-Guide).
 
 # Branching Guide
 We will keep the master branch up to date, with tests passing at all times. We recommend that you use the latest version of DJI-SDK-iOS.
@@ -25,7 +25,7 @@ The core team is monitoring for pull requests. We will review your pull request 
 1.  Fork the repository and create your branch from master.
 2.  Add tests if you’ve fixed a bug or added code that should be tested.
 3.  Ensure the test suite passes.
-4.  Make sure your code follows the [style guide](https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/wiki/Objective-C-Style-Guide)
+4.  Make sure your code follows the [style guide](https://github.com/dji-sdk/Open-Source-UXSDK-iOS/wiki/Objective-C-Style-Guide)
 
 # How to Get in Touch
 Contact for development support questions: dev@dji.com

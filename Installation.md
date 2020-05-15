@@ -7,7 +7,7 @@ To try out UX SDK Beta, include the following in your Podfile:
 ```ruby
 target 'TargetName' do
   use_frameworks!
-  pod 'DJI-UXSDK-iOS-Beta', '~> 0.1.1'
+  pod 'DJI-UXSDK-iOS-Beta', '~> 0.2.0'
 end
 ```
 
@@ -18,9 +18,9 @@ UX SDK Beta supports mixing and matching of UX SDK APIs. To install both framewo
 ```ruby
 target 'TargetName' do
   use_frameworks!
-  pod 'DJI-UXSDK-iOS-Beta', '~> 0.1.1'
-  pod 'DJI-SDK-iOS', '~> 4.11'
-  pod 'DJI-UXSDK-iOS', '~> 4.11'
-  pod 'DJIWidget', '~> 1.5'
+  pod 'DJI-UXSDK-iOS-Beta', '~> 0.2.0'
+  pod 'DJI-SDK-iOS', '~> 4.12'
+  pod 'DJI-UXSDK-iOS', '~> 4.12'
+  pod 'DJIWidget', '~> 1.6.2'
 end
 ```

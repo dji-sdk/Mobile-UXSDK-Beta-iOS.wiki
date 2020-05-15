@@ -13,7 +13,7 @@ which adds the widget the method is called on as a subview of the ViewController
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/VisionWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXAltitudeWidget`.  From here you can create the constraints on the container view using the Altitude Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaAltitudeWidget`.  From here you can create the constraints on the container view using the Altitude Widget's `widgetSizeHint` property.
 
 # Customizations
 The altitude widget supports customization of its light and dark font colors, and its small and large fonts.
@@ -37,7 +37,7 @@ altitudeWidget.largeFont = [UIFont fontWithName:@"Custom Font" size:24.0];
 ```
 
 ### Full list of properties
-<details> 
+<details>
 <summary markdown="span">List of the customizable properties</summary>
 
 * `lightFontColor` - Font color for the altitude value, defaults to white.

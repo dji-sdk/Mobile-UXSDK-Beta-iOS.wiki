@@ -13,7 +13,7 @@ which adds the widget the method is called on as a subview of the ViewController
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/VisionWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXHorizontalVelocityWidget`.  From here you can create the constraints on the container view using the Horizontal Velocity Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaHorizontalVelocityWidget`.  From here you can create the constraints on the container view using the Horizontal Velocity Widget's `widgetSizeHint` property.
 
 # Customizations
 The horizontal velocity widget supports customization of its light and dark font colors.
@@ -33,7 +33,7 @@ horizontalVelocityWidget.darkFontColor = [UIColor blueColor];
 ```
 
 ### Full list of properties
-<details> 
+<details>
 <summary markdown="span">List of the customizable properties</summary>
 
 * `lightFontColor` - Font color for the horizontal velocity value, defaults to white.

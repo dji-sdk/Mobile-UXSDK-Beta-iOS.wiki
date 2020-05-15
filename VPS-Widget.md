@@ -15,10 +15,10 @@ which adds the widget the method is called on as a subview of the ViewController
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/VisionWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXVPSWidget`.  From here you can create the constraints on the container view using the VPS Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaVPSWidget`.  From here you can create the constraints on the container view using the VPS Widget's `widgetSizeHint` property.
 
 # Customizations
-The VPS widget supports customization of its disabled, danger, and normal font colors; and image icons for specific statuses.
+The VPS widget supports customization of its disabled, danger, and normal font colors; and its image icons for specific statuses.
 
 To get this effect we would use the following code:
 
@@ -35,11 +35,11 @@ vpsWidget.setImage(UIImage(named: "Test")!, for: .enabled)
 vpsWidget.disabledFontColor = [UIColor greenColor];
 vpsWidget.dangerFontColor = [UIColor blueColor];
 vpsWidget.normalFontColor = [UIColor redColor];
-[vpsWidget setImage[UIImage imageNamed:@"Test"] DUXVPSStatusEnabled]
+[vpsWidget setImage[UIImage imageNamed:@"Test"] DUXBetaVPSStatusEnabled]
 ```
 
 ### Full list of properties
-<details> 
+<details>
 <summary markdown="span">List of the customizable properties</summary>
 
 * `disabledFontColor` - Font color for the VPS text, defaults to gray.
@@ -47,8 +47,8 @@ vpsWidget.normalFontColor = [UIColor redColor];
 * `normalFontColor` - Font color for the VPS text, defaults to white.
 
 ### APIs
-<details> 
+<details>
 <summary markdown="span">List of the customization APIs</summary>
 
-* `- (void)setImage:(UIImage *)image forVPSStatus:(DUXVPSStatus)status` - Set an image for any specific VPS status.
-* `- (UIImage *)imageForVPSStatus:(DUXVPSStatus)status` - Get image for any specific VPS status.
+* `- (void)setImage:(UIImage *)image forVPSStatus:(DUXBetaVPSStatus)status` - Set an image for any specific VPS status.
+* `- (UIImage *)imageForVPSStatus:(DUXBetaVPSStatus)status` - Get image for any specific VPS status.

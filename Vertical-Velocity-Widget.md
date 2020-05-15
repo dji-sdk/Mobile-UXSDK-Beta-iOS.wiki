@@ -13,7 +13,7 @@ which adds the widget the method is called on as a subview of the ViewController
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/VisionWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXVerticalVelocityWidget`.  From here you can create the constraints on the container view using the Vertical Velocity Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaVerticalVelocityWidget`.  From here you can create the constraints on the container view using the Vertical Velocity Widget's `widgetSizeHint` property.
 
 # Customizations
 The vertical velocity widget supports customization of its light and dark font colors and its 'up' and 'down' image icons.
@@ -37,7 +37,7 @@ verticalVelocityWidget.downImage = [UIImage imageNamed:@"customImage"];
 ```
 
 ### Full list of properties
-<details> 
+<details>
 <summary markdown="span">List of the customizable properties</summary>
 
 * `lightFontColor` - Font color for the altitude value, defaults to white.
