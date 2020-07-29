@@ -42,8 +42,13 @@ pod install
 
 The [[Sample Code application|https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/tree/master/UXSDKBetaSample]] supplied on GitHub can be a good starting point for discovering how the DJI-SDK-iOS and UX SDK Beta can be used together.
 
-## Further Information
+## Further Information and Support
 
 For further information, please see the full [[SDK integration documentation|https://developer.dji.com/mobile-sdk/documentation/application-development-workflow/workflow-integrate.html]].
 
-UX SDK Beta documentation can be found at this [[wiki|https://github.com/dji-sdk/Open-Source-UXSDK-iOS/wiki]]
+## Support
+
+You can get support from DJI with the following methods:
+
+* Post questions, keep up to date on DJI developer news and contribute to the community by visiting the [[DJI's Developer Forum |https://forum.dji.com/forum-139-1.html?from=developer]]
+* Via email: ```dev@dji.com```
