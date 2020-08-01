@@ -100,7 +100,7 @@ The UI elements can be customized to match the style of the user's application. 
 * `- (UIColor *)normalColor;` - The color to use for drawing items in a normal state. This method can be overridden by the sub-class.
 * `- (UIColor *)disabledColor;` - The color to use for drawing items in a disabled state. This method can be overridden by the sub-class. 
 * `- (UIColor *)warningColor;` - The color to use for drawing items in a warning state. This method can be overridden by the sub-class. 
-* `- (UIColor *)buttonBorderNormalColor;` - The color to use for drawing button border color in a warning state. This method can be overridden by the sub-class. 
+* `- (UIColor *)buttonBorderNormalColor;` - The color to use for drawing button border color in a normal state. This method can be overridden by the sub-class. 
 * `- (UIColor *)buttonBorderDisabledColor;` - The color to use for drawing button border color in a disabled state. This method can be overridden by the sub-class. 
 * `- (UIColor *)buttonBorderSelectedColor;` - The color to use for drawing button border color in a selected state. This method can be overridden by the sub-class.
 * `- (UIColor *)buttonBorderSelectedColor;` - The color to use for drawing button border color in a selected state. This method can be overridden by the sub-class. 

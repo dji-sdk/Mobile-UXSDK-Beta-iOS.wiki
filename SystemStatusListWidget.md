@@ -1,10 +1,12 @@
 The DUXSystemStatusListWidget is a specialized subclass of DUXListPanelWidget which is provided to display a standard system status list showing aircraft state and allowing some settings to be adjusted.
 
-In this release, it consists of 4 widgets:
+In this release, it consists of 6 widgets:
+ * [[Return-To-Home Altitude | Return-To-Home-Altitude-List-Item-Widget]]
+ * [[Max Altitude|Max-Altitude-List-Item-Widget]]
+ * [[Max Flight Distance | Max-Flight-Distance-List-Item-Widget]]
  * [[Flight Mode|Flight-Mode-List-Item-Widget]]
  * [[RC Stick Mode|RC-Stick-Mode-List-Item-Widget]]
- * [[SD Card Remaining Capacity|SD-Card-Status-List-Item-Widget]]
- * [[Max Altitude|Max-Altitude-List-Item-Widget]]
+ * [[SD Card Status| SD-Card-Status-List-Item-Widget]]
 
 [[/Images/SystemStatusListWidget/SystemStatusListWidget.png|SystemStatusListWidget]]
 

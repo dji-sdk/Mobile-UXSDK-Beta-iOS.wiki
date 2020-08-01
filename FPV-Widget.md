@@ -27,6 +27,8 @@ To create the widget from a storyboard, use the object library to drag a contain
 
 Make sure to change the child view controller class name to DUXFPVWidget. From here you can create the constraints on the container view using widgetSizeHint property.
 
+To speed up the performance of the stream decoding, the `enableHardwareDecoding` set to `true`/`YES` by default. We recommend having the hardware decoding enabled for primary FPV and disabled for secondary FPV, it enables better testing.
+
 When using it as a secondary FPV, the ideal dimension ratio for this widget is 23:10.
 
 ## Customizations
@@ -35,6 +37,7 @@ Each of the overlays can be enabled or disabled, and can be customized to match 
 ### Swift Example
 ```swift
 fpvWidget.cameraDetailsVerticalAlignment = 0.2
+fpvWidget.cameraDetailsHorizontalAlignment = 0.0
 fpvWidget.isCameraNameVisible = true
 fpvWidget.cameraNameFont = UIFont.systemFont(ofSize: 11)
 fpvWidget.cameraNameTextColor = UIColor.green
@@ -53,6 +56,7 @@ fpvWidget.gridView.gridViewType = .ParallelDiagonal
 ### Objective-C Example
 ```Objective-C
 fpvWidget.cameraDetailsVerticalAlignment = 0.2;
+fpvWidget.cameraDetailsHorizontalAlignment = 0.0;
 fpvWidget.isCameraNameVisible = YES;
 fpvWidget.cameraNameFont = [UIFont systemFontOfSize:11];
 fpvWidget.cameraNameTextColor = [UIColor greenColor];
@@ -78,6 +82,7 @@ fpvWidget.gridView.gridViewType = DUXFPVGridViewTypeParallelDiagonal;
 <summary markdown="span">List of the FPV customization APIs</summary>
 
 * `@objc public var cameraDetailsVerticalAlignment: CGFloat` - Specifies the vertical offset of the camera name and side values as a proportion of the height of the fpv widget, `0.2` by default.
+* `@objc public var cameraDetailsHorizontalAlignment: CGFloat` - Specifies the horizontal offset of the camera name and side values as a proportion of the width of the fpv widget, `0.0` by default.
 * `@objc public var isCameraNameVisible: Bool` - Controls the visibility of the displayed camera name value, `true` by default.
 * `@objc public var cameraNameFont: UIFont` - The font used to display the camera name value.
 * `@objc public var cameraNameTextColor: UIColor` - The text color used to display the camera name value.
@@ -90,6 +95,7 @@ fpvWidget.gridView.gridViewType = DUXFPVGridViewTypeParallelDiagonal;
 * `@objc public var isCenterViewVisible: Bool` - Controls the visibility of the center point view, `true` by default.
 * `@objc public var centerViewHeightPercentage: CGFloat` - Specifies the height of the center point as a proportion of the height of the fpv widget, `0.1` by default.
 * `@objc public var centerViewWidthPercentage: CGFloat` - Specifies the width of the center point as a proportion of the width of the fpv widget, `0.1` by default.
+* `@objc public var enableHardwareDecode: Bool` - Controls if the stream decoding is done using the software decoder or the hardware decoder of the device, the hardware decoder is used by default.
 </details>
 
 

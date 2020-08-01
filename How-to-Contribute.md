@@ -29,3 +29,5 @@ The core team is monitoring for pull requests. We will review your pull request 
 
 # How to Get in Touch
 Contact for development support questions: dev@dji.com
+You can also post questions, keep up to date on DJI developer news and contribute to the community by visiting the [DJI's Developer Forum here](https://forum.dji.com/forum-139-1.html?from=developer)
+

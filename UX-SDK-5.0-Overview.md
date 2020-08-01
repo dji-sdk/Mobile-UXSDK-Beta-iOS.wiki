@@ -7,6 +7,7 @@
   * [Widget Model Binding](#widget-model-binding)
   * [Widgets](#widgets)
 * [Panels](#panels)
+* [Alerts](#Alerts)
 * [Other Information](#other-information)
 
 # UX SDK Framework Architecture
@@ -67,6 +68,9 @@ The last thing the widget needs to do is tell the widget model when to cleanup s
 
 # Panels
 Panels are a cluster widgets designed to contain collections of widgets. The panels types available for use are Bar, Toolbar, and List. See the following wikis for more information on the panel architecture: [[base panel widgets|Panel-Widgets]], [[list panel widget|ListPanel-Widget]] and [[bar panel widget|BarPanelWidget]].
+
+# Alerts
+The [Alerts Architecture](Alerts-Architecture) is designed to implement a highly customizable alert that displays a message to the user. Currently, these alerts are used to within the system status list widgets that need to have the user's acknowledgement of certain messages. The system encapsulates a layout controller responsible for positioning the alert, a stack controller that keeps track of the visible alert and a mask alert acting as the alert backing view responsible for handling the user interaction and responsible for displaying a custom background of the alert.
 
 # Other Information
 

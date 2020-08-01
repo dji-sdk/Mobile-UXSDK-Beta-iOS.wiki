@@ -29,7 +29,9 @@
         * [[List Item Label Button | List-Item-Label-Button-Widget ]]
         * [[List Item Edit Text Button | List-Item-Edit-Text-Button-Widget]]
         * [[List Item Radio Button | List-Item-Radio-Button-Widget]]
+* [Alerts Architecture](Alerts-Architecture)
 * [Other Information](UX-SDK-5.0-Overview#other-information)
+
 
 </details>
 
@@ -47,11 +49,15 @@
   * [[FPV | FPV-Widget]]
   * [[Map | Map-Widget]]
   * [[Remaining Flight Time | Remaining-Flight-Time-Widget]]
+  * [[RTK | RTK-Widget]]
+  * [[Take Off|Take-Off-Widget]]
   * [[ System Status List | SystemStatusListWidget]]
     * [[Flight Mode | Flight-Mode-List-Item-Widget]]
     * [[Max Altitude | Max-Altitude-List-Item-Widget]]
+    * [[Max Flight Distance | Max-Flight-Distance-List-Item-Widget]]
     * [[RC Stick Mode | RC-Stick-Mode-List-Item-Widget]]
-    * [[SD Card Remaining Capacity | SD-Card-Remaining-Capacity-List-Item-Widget]]
+    * [[Return-To-Home Altitude | Return-To-Home-Altitude-List-Item-Widget]]
+    * [[SD Card Status| SD-Card-Status-List-Item-Widget]]
   * [[ Top Bar | Top-Bar-Panel-Widget]]
     * [[AirSense | AirSense-Widget]]
     * [[Battery | Battery-Widget]]
