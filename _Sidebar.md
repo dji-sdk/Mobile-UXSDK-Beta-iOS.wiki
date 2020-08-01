@@ -50,7 +50,6 @@
   * [[Map | Map-Widget]]
   * [[Remaining Flight Time | Remaining-Flight-Time-Widget]]
   * [[RTK | RTK-Widget]]
-  * [[Take Off|Take-Off-Widget]]
   * [[ System Status List | SystemStatusListWidget]]
     * [[Flight Mode | Flight-Mode-List-Item-Widget]]
     * [[Max Altitude | Max-Altitude-List-Item-Widget]]
