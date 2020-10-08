@@ -2,7 +2,6 @@
 <summary markdown="span"> Guidelines </summary>
 
 * [[Installation | Installation]]
-* [[How to Contribute | How to Contribute]]
 * [[Objective-C-Style-Guide | Objective-C-Style-Guide]]
 * [[Swift Style-Guide | Swift Style-Guide]]
 
