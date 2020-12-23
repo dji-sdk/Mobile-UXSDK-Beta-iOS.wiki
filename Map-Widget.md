@@ -9,11 +9,11 @@ The map widget has a modularized architecture to better manage complexity, testa
 
 A brief overview of the components is below.
 
-DUXDataProvider is the class that is responsible for interfacing with DJIFlyZoneManager. For better separation of concepts, expose any additional DJIFlyZoneManager functionality to the rest of the map widget only via DUXDataProvider.
+`DUXBetaDataProvider` is the class that is responsible for interfacing with `DJIFlyZoneManager`. For better separation of concepts, expose any additional `DJIFlyZoneManager` functionality to the rest of the map widget only via `DUXBetaDataProvider`.
 
-DUXAnnotationProvider and DUXOverlayProvider handle the conversion of fly zone data into drawable map objects.
+`DUXBetaAnnotationProvider` and `DUXBetaOverlayProvider` handle the conversion of fly zone data into drawable map objects.
 
-DUXMapRenderer is responsible for handling MKMapView callbacks, and generating views from the drawable map objects.
+`DUXBetaMapRenderer` is responsible for handling `MKMapView` callbacks, and generating views from the drawable map objects.
 
 The map widget includes custom classes for fly zone overlays and annotations. In general overlays need to conform to MapKit `MKOverlay` protocol, and annotations to `MKAnnotation` protocol. We do not currently support custom annotations or overlays, but instead will expose methods to customize specific visual properties of those items.
 
@@ -28,7 +28,7 @@ which adds the widget the method is called on as a subview of the ViewController
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/VisionWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXMapWidget`.  From here you can create the constraints on the container view using the Map Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaMapWidget`.  From here you can create the constraints on the container view using the Map Widget's `widgetSizeHint` property.
 
 # Customizations
 
@@ -107,7 +107,7 @@ mapWidget. isMapCameraLockedOnAircraft = true;
 Map widget users have access to the same fly zone database as exposed by DJIFlightZoneManager. To enable flight zones, set the visibleFlyZones property with a bitmask of the types of zones desired.
 #### Objective C
 ```smalltalk
-mapWidget.visibleFlyZones = DUXVisibleFlyZonesWarning;
+mapWidget.visibleFlyZones = DUXBetaVisibleFlyZonesWarning;
 ```
 #### Swift
 ```swift
@@ -150,7 +150,7 @@ Unlocked fly zones can be customized too
 You can set custom annotation images for zones that can be unlocked, unlocked zones, and aircraft / home point locations.
 #### Objective C
 ```smalltalk
-[mapWidget changeAnnotationType:DUXMapAnnotationTypeEligibleFlyZones withImage:[UIImage myImage] withCenterOffset:CGPointZero];
+[mapWidget changeAnnotationType:DUXBetaMapAnnotationTypeEligibleFlyZones withImage:[UIImage myImage] withCenterOffset:CGPointZero];
 ```
 #### Swift
 ```swift
@@ -166,7 +166,7 @@ mapWidget.changeAnnotation(of: .eligibleFlyZones, toCustomImage: UIImage.customI
 * `showDirectionToHome` - A Boolean value indicating whether the map displays a line showing the direction to home.
 * `isMapCameraLockedOnAircraft` - A Boolean value that determines whether the map locks the camera view on the aircraft.
 * `isMapCameraLockedOnHomePoint` - A Boolean property that if enabled will lock map center onto aircraft home location.
-* `visibleFlyZones` - Sets the types of fly zones to be displayed on the map. Set to `DUXMapVisibleFlyZonesNone` to hide all fly zone types.
+* `visibleFlyZones` - Sets the types of fly zones to be displayed on the map. Set to `DUXBetaMapVisibleFlyZonesNone` to hide all fly zone types.
 * `showCustomUnlockZones` - Shows custom unlock zones if any are available for the currently connected aircraft.
 * `tapToUnlockEnabled` - Gets whether tap to unlock is enabled.
 * `showDJIAccountLoginIndicator` - Show a small indicator displaying the latest DJI account login state.  Useful if using FlySafe features.
@@ -193,7 +193,7 @@ mapWidget.changeAnnotation(of: .eligibleFlyZones, toCustomImage: UIImage.customI
 <details> 
 <summary markdown="span">List of the customization APIs</summary>
 
-* `- (void)changeAnnotationOfType:(DUXMapAnnotationType)annotationType toCustomImage:(nonnull UIImage *)image withCenterOffset:(CGPoint)centerOffset` - Change the annotation type of the map widget.
+* `- (void)changeAnnotationOfType:(DUXBetaMapAnnotationType)annotationType toCustomImage:(nonnull UIImage *)image withCenterOffset:(CGPoint)centerOffset` - Change the annotation type of the map widget.
 * `- (void)clearCurrentFlightPath` - Clears the flight path up to the current location. The flight path is removed even if it is hidden.
 * `- (void)syncCustomUnlockZones` - Call this to sync currently shown custom unlock zones to aircraft. They will still need to be manually enabled.
 * `- (void)setFlyZoneOverlayColor:(nullable UIColor *)color forFlyZoneCategory:(DJIFlyZoneCategory)category` - Change the rendered color for a given fly zone category.

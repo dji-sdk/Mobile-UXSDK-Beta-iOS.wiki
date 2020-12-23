@@ -159,14 +159,14 @@ Variables SHOULD be named descriptively, with the variable’s name clearly comm
 
 Single letter variable names are NOT RECOMMENDED, except as simple counter variables in loops.
 
-Asterisks indicating a type is a pointer MUST be “attached to” the variable name. **For example,** `NSString *text` **not** `NSString* text` or `NSString * text`, except in the case of constants (`NSString * const DUXOSConstantString`).
+Asterisks indicating a type is a pointer MUST be “attached to” the variable name. **For example,** `NSString *text` **not** `NSString* text` or `NSString * text`, except in the case of constants (`NSString * const DUXBetaConstantString`).
 
 Property definitions SHOULD be used in place of naked instance variables whenever possible. Direct instance variable access SHOULD be avoided except in initializer methods (`init`, `initWithCoder:`, etc…), `dealloc` methods and within custom setters and getters. For more information, see [Apple’s docs on using accessor methods in initializer methods and `dealloc`](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/MemoryMgmt/Articles/mmPractical.html#//apple_ref/doc/uid/TP40004447-SW6).
 
 **For example:**
 
 ```objc
-@interface DUXOSExampleObject : NSObject
+@interface DUXBetaExampleObject : NSObject
 
 @property (nonatomic) NSString *headline;
 
@@ -176,7 +176,7 @@ Property definitions SHOULD be used in place of naked instance variables wheneve
 **Not:**
 
 ```objc
-@interface DUXOSExampleObject : NSObject {
+@interface DUXBetaExampleObject : NSObject {
     NSString *headline;
 }
 ```
@@ -203,12 +203,12 @@ UIButton *settingsButton;
 UIButton *setBut;
 ```
 
-A prefix (e.g., `DUXOS`) MUST be used for class names and constants, however MAY be omitted for Core Data entity names. Constants MUST be camel-case with all words capitalized and prefixed by the related class name for clarity. A two letter prefix (e.g., `NS`) is [reserved for use by Apple](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/DefiningClasses/DefiningClasses.html#//apple_ref/doc/uid/TP40011210-CH3-SW12).
+A prefix (e.g., `DUXBeta`) MUST be used for class names and constants, however MAY be omitted for Core Data entity names. Constants MUST be camel-case with all words capitalized and prefixed by the related class name for clarity. A two letter prefix (e.g., `NS`) is [reserved for use by Apple](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/DefiningClasses/DefiningClasses.html#//apple_ref/doc/uid/TP40011210-CH3-SW12).
 
 **For example:**
 
 ```objc
-static const NSTimeInterval DUXOSViewControllerNavigationFadeAnimationDuration = 0.3;
+static const NSTimeInterval DUXBetaViewControllerNavigationFadeAnimationDuration = 0.3;
 ```
 
 **Not:**
@@ -240,15 +240,15 @@ Categories are RECOMMENDED to concisely segment functionality and should be name
 **For example:**
 
 ```objc
-@interface UIViewController (DUXOSExampleWidget)
+@interface UIViewController (DUXBetaExampleWidget)
 @interface NSString (NSStringEncodingDetection)
 ```
 
 **Not:**
 
 ```objc
-@interface DUXOSExampleWidget (private)
-@interface NSString (DUXOSStringExample)
+@interface DUXBetaExampleWidget (private)
+@interface NSString (DUXBetaStringExample)
 ```
 
 Methods and properties added in categories MUST be named with an app- or organization-specific prefix. This avoids unintentionally overriding an existing method, and it reduces the chance of two categories from different libraries adding a method of the same name. (The Objective-C runtime doesn’t specify which method will be called in the latter case, which can lead to unintended effects.)
@@ -256,7 +256,7 @@ Methods and properties added in categories MUST be named with an app- or organiz
 **For example:**
 
 ```objc
-@interface NSArray (DUXOSExample)
+@interface NSArray (DUXBetaExample)
 - (id)duxos_objectOrNilAtIndex:(NSUInteger)index;
 @end
 ```
@@ -264,7 +264,7 @@ Methods and properties added in categories MUST be named with an app- or organiz
 **Not:**
 
 ```objc
-@interface NSArray (DUXOSExample)
+@interface NSArray (DUXBetaExample)
 - (id)objectOrNilAtIndex:(NSUInteger)index;
 @end
 ```
@@ -348,9 +348,9 @@ Constants are RECOMMENDED over in-line string literals or numbers, as they allow
 **For example:**
 
 ```objc
-static NSString * const DUXOSCompanyName = @"DJI";
+static NSString * const DUXBetaCompanyName = @"DJI";
 
-static const CGFloat DUXOSImageThumbnailHeight = 50.0;
+static const CGFloat DUXBetaImageThumbnailHeight = 50.0;
 ```
 
 **Not:**
@@ -396,7 +396,7 @@ Private properties SHALL be declared in class extensions (anonymous categories) 
 **For example:**
 
 ```objc
-@interface DUXOSExampleWidget ()
+@interface DUXBetaExampleWidget ()
 
 @property (nonatomic, strong) UIColor *borderColor;
 @property (nonatomic, strong) UIImage *lockImage;
@@ -482,10 +482,10 @@ Note: For modules use the [@import](http://clang.llvm.org/docs/Modules.html#usin
 @import QuartzCore;
 
 // Widget Models
-#import "DUXOSBaseWidgetModel.h"
+#import "DUXBetaBaseWidgetModel.h"
 
 // Widgets
-#import "DUXOSBaseWidget.h"
+#import "DUXBetaBaseWidget.h"
 ```
 
 ## Protocols

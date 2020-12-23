@@ -20,7 +20,7 @@ If creating the video signal widget through code it can be added using the conve
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/BatteryWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXVideoSignalWidget`.  From here you can create the constraints on the container view using the Video Signal Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaVideoSignalWidget`.  From here you can create the constraints on the container view using the Video Signal Widget's `widgetSizeHint` property.
 
 ## Customizations
 The Video Signal Widget supports customization of its icon, bars levels and text.  An example of a customized video signal widget could look something like this:
@@ -37,7 +37,7 @@ videoSignalWidget.setBarsImage(UIImage.init(named: "customSignal2")!, for: DUXBe
 videoSignalWidget.setBarsImage(UIImage.init(named: "customSignal3")!, for: DUXBetaVideoSignalStrength.level3)
 videoSignalWidget.setBarsImage(UIImage.init(named: "customSignal4")!, for: DUXBetaVideoSignalStrength.level4)
 videoSignalWidget.setBarsImage(UIImage.init(named: "customSignal5")!, for: DUXBetaVideoSignalStrength.level5)
-videoSignalWidget.setIconImage(UIImage.init(named: "customVideoIcon")!, for: DUXAirLinkType.ocuSync)
+videoSignalWidget.setIconImage(UIImage.init(named: "customVideoIcon")!, for: DUXBetaAirLinkType.ocuSync)
 videoSignalWidget.barsBackgroundColor = UIColor.white
 videoSignalWidget.iconBackgroundColor = UIColor.white
 videoSignalWidget.frequencyBandTextColor = UIColor.black
@@ -52,7 +52,7 @@ videoSignalWidget.frequencyBandFont = UIFont.systemFont(ofSize: 25.0)
 [videoSignalWidget setBarsImage:[UIImage imageNamed:@"customSignal3"] forVideoSignalStrength:DUXBetaVideoSignalStrengthLevel3];
 [videoSignalWidget setBarsImage:[UIImage imageNamed:@"customSignal4"] forVideoSignalStrength:DUXBetaVideoSignalStrengthLevel4];
 [videoSignalWidget setBarsImage:[UIImage imageNamed:@"customSignal5"] forVideoSignalStrength:DUXBetaVideoSignalStrengthLevel5];
-[videoSignalWidget setIconImage:[UIImage imageNamed:@"customVideoIcon"] forAirLinkType:DUXAirLinkTypeOcuSync];
+[videoSignalWidget setIconImage:[UIImage imageNamed:@"customVideoIcon"] forAirLinkType:DUXBetaAirLinkTypeOcuSync];
 videoSignalWidget.barsBackgroundColor = [UIColor whiteColor];
 videoSignalWidget.iconBackgroundColor = [UIColor whiteColor];
 videoSignalWidget.frequencyBandTextColor = [UIColor blackColor];
@@ -96,7 +96,7 @@ The widget can be customized by the user to serve their purpose and theme with t
 The widget provides hooks for users to add functionality based on state changes in the widget.
 The video signal widget provides the following hooks:
 
-1. `VideoSignalWidgetState` - Provides hooks in events received by the widget from the widget model.
+1. `VideoSignalModelState` - Provides hooks in events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
   * `+ (instancetype)videoSignalQualityUpdate:(DUXBetaVideoSignalStrength)videoSignalQuality;` - Event when signal quality is updated.
   * `+ (instancetype)lightbridgeFrequencyBandUpdate:(DJILightbridgeFrequencyBand)frequencyBand;` - Event when Lightbridge frequency band type is updated.

@@ -34,7 +34,7 @@ rcWidget.setImage(UIImage.init(named: "customSignal1")!, forRemoteControllerBarL
 rcWidget.setImage(UIImage.init(named: "customSignal2")!, forRemoteControllerBarLevel: DUXBetaRemoteSignalBarsLevel.level2)
 rcWidget.setImage(UIImage.init(named: "customSignal3")!, forRemoteControllerBarLevel: DUXBetaRemoteSignalBarsLevel.level3)
 rcWidget.setImage(UIImage.init(named: "customSignal4")!, forRemoteControllerBarLevel: DUXBetaRemoteSignalBarsLevel.level4)
-rcWidget.setImage(UIImage.init(named: "customSignal5")!, forRemoteControllerBarLevel: DUXBetavRemoteSignalBarsLevel.level5)
+rcWidget.setImage(UIImage.init(named: "customSignal5")!, forRemoteControllerBarLevel: DUXBetaRemoteSignalBarsLevel.level5)
 rcWidget.remoteControllerWidgetIcon = UIImage.init(named: "customRCIcon")!.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
 ```
 
@@ -75,6 +75,6 @@ The widget can be customized by the user to serve their purpose and theme with t
 The widget provides hooks for users to add functionality based on state changes in the widget.
 The remote controller signal widget provides the following hooks:
 
-1. `RemoteControllerSignalWidgetModelState ` - Provides hooks in events received by the widget from the widget model.
+1. `RemoteControllerSignalModelState ` - Provides hooks in events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
-  * `+ (instancetype)remoteControllerSignalQualityUpdate:(NSInteger)signalQuality;` - Event when signal quality is updated.
+  * `+ (instancetype)remoteControllerSignalQualityUpdated:(NSInteger)signalQuality;` - Event when signal quality is updated.

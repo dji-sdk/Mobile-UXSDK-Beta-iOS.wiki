@@ -1,4 +1,4 @@
-The FPVWidget shows the video feed from the camera. 
+The FPVWidget shows the video feed from the camera.
 
 [[/Images/FPVWidget/fpv.png|FPVWidget]]
 
@@ -8,8 +8,8 @@ In addition, the following overlays are available:
 | ---- | ----------- |
 | [[/Images/FPVWidget/camera-name.png]] | A text view which displays the camera name on top of the video feed. |
 | [[/Images/FPVWidget/camera-side.png]] | A text view which displays the camera side (port or starboard) on top of the video feed when applicable. |
-| [[/Images/FPVWidget/grid-lines.png]] | The grid line overlay which will show the `DUXFPVGridLineView` on top of the video feed. |
-| [[/Images/FPVWidget/center-point.png]] | The center point overlay which will show the `DUXFPVCenterPointView` on top of the video feed. |
+| [[/Images/FPVWidget/grid-lines.png]] | The grid line overlay which will show the `DUXBetaFPVGridLineView` on top of the video feed. |
+| [[/Images/FPVWidget/center-point.png]] | The center point overlay which will show the `DUXBetaFPVCenterPointView` on top of the video feed. |
 
 ## Usage
 
@@ -25,7 +25,7 @@ To create the widget from a storyboard, use the object library to drag a contain
 
 [[Images/BatteryWidgetImages/storyboard_init.png]]
 
-Make sure to change the child view controller class name to DUXFPVWidget. From here you can create the constraints on the container view using widgetSizeHint property.
+Make sure to change the child view controller class name to DUXBetaFPVWidget. From here you can create the constraints on the container view using widgetSizeHint property.
 
 To speed up the performance of the stream decoding, the `enableHardwareDecoding` set to `true`/`YES` by default. We recommend having the hardware decoding enabled for primary FPV and disabled for secondary FPV, it enables better testing.
 
@@ -67,9 +67,9 @@ fpvWidget.isGridViewVisible = YES;
 fpvWidget.gridView.lineWidth = 1.0;
 fpvWidget.gridView.lineColor = [UIColor greenColor];
 fpvWidget.isCenterViewVisible = YES;
-fpvWidget.centerView.imageType = DUXFPVCenterViewTypeSquare;
-fpvWidget.centerView.colorType = DUXFPVCenterViewColorGreen;
-fpvWidget.gridView.gridViewType = DUXFPVGridViewTypeParallelDiagonal;
+fpvWidget.centerView.imageType = DUXBetaFPVCenterViewTypeSquare;
+fpvWidget.centerView.colorType = DUXBetaFPVCenterViewColorGreen;
+fpvWidget.gridView.gridViewType = DUXBetaFPVGridViewTypeParallelDiagonal;
 ```
 
 [[/Images/FPVWidget/customizations.png|FPVWidget]]
@@ -77,8 +77,8 @@ fpvWidget.gridView.gridViewType = DUXFPVGridViewTypeParallelDiagonal;
 
 ## Full list of methods and properties
 
-### DUXFPVWidget APIs
-<details> 
+### DUXBetaFPVWidget APIs
+<details>
 <summary markdown="span">List of the FPV customization APIs</summary>
 
 * `@objc public var cameraDetailsVerticalAlignment: CGFloat` - Specifies the vertical offset of the camera name and side values as a proportion of the height of the fpv widget, `0.2` by default.
@@ -99,8 +99,8 @@ fpvWidget.gridView.gridViewType = DUXFPVGridViewTypeParallelDiagonal;
 </details>
 
 
-### DUXFPVCenterPointView APIs
-<details> 
+### DUXBetaFPVCenterPointView APIs
+<details>
 <summary markdown="span">List of the center view point customization APIs</summary>
 
 * `@objc public var imageType: FPVCenterViewType` - The image view type enum value that is stored into DefaultGlobalPreferences. Choose from `.Standard`, `.Cross`, `.NarrowCross`, `.Frame`, `.FrameAndCross`, `.Square`, `.SqareAndCross`, `.Unknown`, with `FPVCenterViewType.Unknown` by default.
@@ -109,15 +109,15 @@ fpvWidget.gridView.gridViewType = DUXFPVGridViewTypeParallelDiagonal;
 </details>
 
 
-### DUXFPVGridLineView APIs
-<details> 
+### DUXBetaFPVGridLineView APIs
+<details>
 <summary markdown="span">List of the grid line view customization APIs</summary>
 
 * `@objc public var gridViewType: FPVGridViewType` - The grid view type enum value that is read and stored into the DefaultGlobalPreferences. Choose from 3 options: `.Unknown`, `.Parallel`, `.ParallelDiagonal`, with `FPVGridViewType.Unknown` by default.
 * `@objc public var rowCount: Int`- The number of rows displayed by the grid view with a default value `3`.
 * `@objc public var columnCount: Int`- The number of columns displayed by the grid view with a default value `3`.
 * `@objc public var lineWidth: CGFloat` - The line thickness used for drawing the lines with a default value `0.5`.
-* `@objc public var lineColor: UIColor` - The line color used for drawing the lines with a default value `95% grayscale` with `100% alpha`. 
+* `@objc public var lineColor: UIColor` - The line color used for drawing the lines with a default value `95% grayscale` with `100% alpha`.
 * `@objc public var isShadowVisible: Bool` - The line shadow's visibility, `true` by default.
 * `@objc public var shadowBlur: CGFloat` - The line shadow's blur value, be default `1.0`.
 * `@objc public var shadowColor: UIColor` - The line shadow's color value, be default is transparent with a `40% alpha`.
@@ -131,15 +131,15 @@ The widget provides hooks for users to add functionality based on state changes 
 
 The FPV widget provides two types of hooks:
 
-1. `DUXFPVWidgetModelState` - Provides hooks in events received by the widget from the widget model.
+1. `FPVWidgetModelState` - Provides hooks in events received by the widget from the widget model.
   * `@objc public static func productConnected(_ isConnected: Bool)` - Event sent when product is connected or disconnected.
-  * `@objc public static func cameraNameUpdate(_ cameraName: String)` - Event sent when camera name is updated.
-  * `@objc public static func cameraSideUpdate(_ cameraSide: String)` - Event sent when camera side is updated.
-  * `@objc public static func encodeTypeUpdate(_ encodeType: H264EncoderType)` - Event sent when encoding type is updated.
+  * `@objc public static func cameraNameUpdated(_ cameraName: String)` - Event sent when camera name is updated.
+  * `@objc public static func cameraSideUpdated(_ cameraSide: String)` - Event sent when camera side is updated.
+  * `@objc public static func encodeTypeUpdated(_ encodeType: H264EncoderType)` - Event sent when encoding type is updated.
   * `@objc public static func decodingDidSucceedWithTimestamp(_ timestamp: UInt32)` - Event sent when decoding is successful with a given timestamp.
-  * `@objc public static func decodingDidFail() -> DUXFPVWidgetModelState` - Event sent when decoding failed.
-  * `@objc public static func physicalSourceUpdate(_ physicalSource: DJIVideoFeedPhysicalSource)` - Event when the physical source is updated.
+  * `@objc public static func decodingDidFail() -> DUXBetaFPVWidgetModelState` - Event sent when decoding failed.
+  * `@objc public static func physicalSourceUpdated(_ physicalSource: DJIVideoFeedPhysicalSource)` - Event when the physical source is updated.
 
-2. `DUXFPVWidgetUIState` - Provides hooks in events related to user interaction with the widget.
-  * `@objc public static func gridFrameUpdate(_ gridFrame: CGRect)` - Event sent when the grid line view frame is updated.
-  * `@objc public static func contentFrameUpdate(_ contentFrame: CGRect)` - Event sent when the FPV content view frame is updated.
+2. `FPVWidgetUIState` - Provides hooks in events related to user interaction with the widget.
+  * `@objc public static func gridFrameUpdated(_ gridFrame: CGRect)` - Event sent when the grid line view frame is updated.
+  * `@objc public static func contentFrameUpdated(_ contentFrame: CGRect)` - Event sent when the FPV content view frame is updated.

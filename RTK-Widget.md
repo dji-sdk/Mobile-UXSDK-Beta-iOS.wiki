@@ -1,6 +1,6 @@
-The RTK Widget controls and gets information related to RTK. It will only appear for products that are equipped with an RTK system. 
+The RTK Widget controls and gets information related to RTK. It will only appear for products that are equipped with an RTK system.
 
-The RTK Widget contains the following sub-widgets: 
+The RTK Widget contains the following sub-widgets:
 * RTK Enabled Widget: Contains the widget header and a switch which enables or disables RTK.
 * RTK Satellite Status Widget: Contains all the information related to RTK.  This includes coordinates and altitude of the aircraft and base station or network receiver, course angle, GLONASS, Beidou, Galileo, and GPS satellite counts for both antennas and the base station, and overall status of the RTK system.
 
@@ -17,11 +17,11 @@ The RTK Widget contains the following sub-widgets:
 
 # RTK Widget
 
-This widget contains all sub-widgets in a scrollable view, as well as an "OK" button at the bottom which hides the widget when pressed. 
+This widget contains all sub-widgets in a scrollable view, as well as an "OK" button at the bottom which hides the widget when pressed.
 
 [[/Images/RTKWidget/RTKWidget.png|RTK Widget|width=500px]]
 
-When RTK is disabled the RTKSatelliteStatusWidget will be hidden and an informative message will be displayed in its place.
+When RTK is disabled the `DUXBetaRTKSatelliteStatusWidget` will be hidden and an informative message will be displayed in its place.
 
 [[/Images/RTKWidget/RTKDisabled.png|RTK Widget|width=500px]]
 
@@ -35,12 +35,12 @@ If creating the rtk widget through code it can be added using the convenience me
 If creating the widget through storyboard use the object library to drag a container view controller into the desired view controller like so:
 [[Images/BatteryWidgetImages/storyboard_init.png]]
 
-Following this make sure to change the class of the child view controller to be `DUXBetaRTKEnabledWidget`.  From here you can create the constraints on the container view using the RTK Widget's `widgetSizeHint` property.
+Following this make sure to change the class of the child view controller to be `DUXBetaRTKWidget`.  From here you can create the constraints on the container view using the RTK Widget's `widgetSizeHint` property.
 
 ## Customizations
 The RTK Widget supports customization to match the style of the user's application. An example of a customized RTK Widget could look something like this:
 
-[[/Images/RTKWidget/CustomRTKWidget.png|Custom RTK Widget|width=500px]]
+<kbd>[[/Images/RTKWidget/CustomRTKWidget.png|Custom RTK Widget|width=500px]]</kbd>
 
 To get this effect we would use the following code:
 
@@ -65,9 +65,9 @@ rtkWidget.backgroundColor = [UIColor whiteColor];
 <details>
 <summary markdown="span">List of customization methods and properties</summary>
 
-* `@property (nonatomic, strong) DUXRTKEnabledWidget *rtkEnabledWidget;` - The DUXRTKEnabledWidget positioned at the top of the widget.
+* `@property (nonatomic, strong) DUXBetaRTKEnabledWidget *rtkEnabledWidget;` - The DUXBetaRTKEnabledWidget positioned at the top of the widget.
 
-* `@property (nonatomic, strong) DUXRTKSatelliteStatusWidget *rtkSatelliteStatusWidget;` - The DUXRTKSatelliteStatusWidget positioned near the bottom of the widget.
+* `@property (nonatomic, strong) DUXBetaRTKSatelliteStatusWidget *rtkSatelliteStatusWidget;` - The DUXBetaRTKSatelliteStatusWidget positioned near the bottom of the widget.
 
 * `@property (nonatomic, strong) UIFont *rtkDescriptionFont;` - The font of the RTK description label. Default point size = 11.0.
 
@@ -90,11 +90,11 @@ rtkWidget.backgroundColor = [UIColor whiteColor];
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The RTK widget provides the following hooks:
 1. `RTKWidgetModelState` - Provides hooks in events received by the widget from the widget model.
-  * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected. 
+  * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
   * `+ (instancetype)rtkEnabledUpdate:(BOOL)isEnabled;` - Event when the RTK enabled state is updated.
   * `+ (instancetype)visibilityUpdate:(BOOL)isVisible;` - Event when the visibility of the widget is updated due to a state change in the coupled widget.
 
-2. `RTKWidgetUIState` - Provides hooks in events related to user interaction with the widget. 
+2. `RTKWidgetUIState` - Provides hooks in events related to user interaction with the widget.
   * `+ (instancetype)okTap;` - Event when the OK button is tapped.
 
 # RTK Enabled Widget
@@ -118,7 +118,7 @@ Following this make sure to change the class of the child view controller to be 
 ## Customizations
 The RTK Enabled Widget supports customization to match the style of the user's application. An example of a customized RTK Enabled Widget could look something like this:
 
-[[/Images/RTKWidget/CustomRTKEnabled.png|Custom RTK Enabled Widget|width=500px]]
+<kbd>[[/Images/RTKWidget/CustomRTKEnabled.png|Custom RTK Enabled Widget|width=500px]]</kbd>
 
 To get this effect we would use the following code:
 
@@ -134,6 +134,25 @@ rtkEnabledWidget.widgetBackgroundColor = UIColor.white
 rtkEnabledWidget.titleTextColor = [UIColor blackColor];
 rtkEnabledWidget.descriptionTextColor = [UIColor blackColor];
 rtkEnabledWidget.widgetBackgroundColor = [UIColor whiteColor];
+```
+### Customizing the UISwitch
+#### iOS 13+
+[[Images/RTKWidget/RTKEnableSwitch13.png|Custom RTK Enabled UISwitch iOS 13|width=500px]]
+#### pre-iOS 13
+[[Images/RTKWidget/RTKEnableSwitch12.png|Custom RTK Enabled UISwitch pre-iOS 13|width=500px]]
+
+To customize the UISwitch appearance for the On or Off state or to enable the visible ring in iOS 13+, (the ring tint can't be set in previous iOS versions and is always white), the following code can be used.
+### Swift
+```swift
+rtkEnabledWidget.enableSwitchOnTintColor = UIColor.blueColor()
+rtkEnabledWidget.enableSwitchOffTintColor = UIColor. redColor()
+rtkEnabledWidget.enableSwitchTrackColor = UIColor.yellowColor()
+````
+### Objective-C
+```obj-c
+rtkEnabledWidget.enableSwitchOnTintColor = [UIColor blueColor];
+rtkEnabledWidget.enableSwitchOffTintColor = [UIColor redColor];
+rtkEnabledWidget.enableSwitchTrackColor = [UIColor yellowColor];
 ```
 
 ### Full list of methods and properties
@@ -156,14 +175,21 @@ rtkEnabledWidget.widgetBackgroundColor = [UIColor whiteColor];
 * `@property (nonatomic, strong) UIColor *enabledSwitchTintColor;` The color the enable switch shows when enabled.
 
 * `@property (nonatomic, strong) UIColor *widgetBackgroundColor;` The widget's background color.
+
+* `@property (nonatomic, strong) UIColor *enableSwitchOnTintColor;` The UISwitch on color tint, or nil for iOS default color.
+
+* `@property (nonatomic, strong) UIColor *enableSwitchOffTintColor;` The UISwitch off color tint, or nil for iOS default color.
+
+* `@property (nonatomic, strong) UIColor *enableSwitchTrackColor;` The UISwitch ring tint color. Only valid for iOS 13+.
+
 </details>
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The RTK Enabled widget provides the following hooks:
-1. `RTKEnabledWidgetModelState ` - Provides hooks in events received by the widget from the widget model.
+1. `RTKEnabledModelState ` - Provides hooks in events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
   * `+ (instancetype)rtkEnabledUpdate:(BOOL)isRTKEnabled;` - Event when the RTK enabled state is updated.
-2. `RTKEnabledWidgetUIState` - Provides hooks in events related to user interaction with the widget. 
+2. `RTKEnabledUIState` - Provides hooks in events related to user interaction with the widget.
   * `+ (instancetype)switchChanged:(BOOL)isEnabled;` - Event when the switch is toggled.
 
 # RTK Satellite Status Widget
@@ -197,7 +223,7 @@ Following this make sure to change the class of the child view controller to be 
 ## Customizations
 The RTK Satellite Status Widget supports customization to match the style of the user's application. An example of a customized RTK Satellite Status Widget could look something like this:
 
-[[/Images/RTKWidget/CustomSatelliteStatus.png|RTK Satellite Status Widget|width=500px]]
+<kbd>[[/Images/RTKWidget/CustomSatelliteStatus.png|RTK Satellite Status Widget|width=500px]]</kbd>
 
 To get this effect we would use the following code:
 
@@ -206,9 +232,9 @@ To get this effect we would use the following code:
 rtkSatelliteStatusWidget.titleLabelTextColor = UIColor.black
 rtkSatelliteStatusWidget.valueLabelTextColor = UIColor.black
 rtkSatelliteStatusWidget.statusTitleLabelTextColor = UIColor.black
-rtkSatelliteStatusWidget.setStatusTextColor(UIColor.blue, for: DUXRTKConnectionStatus.inUse);
-rtkSatelliteStatusWidget.setStatusTextColor(UIColor.orange, for: DUXRTKConnectionStatus.notInUse);
-rtkSatelliteStatusWidget.setStatusTextColor(UIColor.gray, for: DUXRTKConnectionStatus.disconnected);
+rtkSatelliteStatusWidget.setStatusTextColor(UIColor.blue, for: DUXBetaRTKConnectionStatus.inUse);
+rtkSatelliteStatusWidget.setStatusTextColor(UIColor.orange, for: DUXBetaRTKConnectionStatus.notInUse);
+rtkSatelliteStatusWidget.setStatusTextColor(UIColor.gray, for: DUXBetaRTKConnectionStatus.disconnected);
 rtkSatelliteStatusWidget.backgroundColor = UIColor.white
 ```
 
@@ -217,9 +243,9 @@ rtkSatelliteStatusWidget.backgroundColor = UIColor.white
 rtkSatelliteStatusWidget.titleLabelTextColor = [UIColor blackColor];
 rtkSatelliteStatusWidget.valueLabelTextColor = [UIColor blackColor];
 rtkSatelliteStatusWidget.statusTitleLabelTextColor = [UIColor blackColor];
-[rtkSatelliteStatusWidget setStatusTextColor:[UIColor blueColor] forConnectionStatus:DUXRTKConnectionStatusInUse];
-[rtkSatelliteStatusWidget setStatusTextColor:[UIColor orangeColor] forConnectionStatus:DUXRTKConnectionStatusNotInUse];
-[rtkSatelliteStatusWidget setStatusTextColor:[UIColor grayColor] forConnectionStatus:DUXRTKConnectionStatusDisconnected];
+[rtkSatelliteStatusWidget setStatusTextColor:[UIColor blueColor] forConnectionStatus:DUXBetaRTKConnectionStatusInUse];
+[rtkSatelliteStatusWidget setStatusTextColor:[UIColor orangeColor] forConnectionStatus:DUXBetaRTKConnectionStatusNotInUse];
+[rtkSatelliteStatusWidget setStatusTextColor:[UIColor grayColor] forConnectionStatus:DUXBetaRTKConnectionStatusDisconnected];
 rtkSatelliteStatusWidget.backgroundColor = [UIColor whiteColor];
 ```
 
@@ -268,19 +294,19 @@ rtkSatelliteStatusWidget.backgroundColor = [UIColor whiteColor];
 
 * `@property (nonatomic, strong) UIColor *backgroundColor;` - The background color of the widget.
 
-* `- (void)setStatusTextColor:(UIColor *)fontColor forConnectionStatus:(DUXRTKConnectionStatus)status;` Set the color of the connection status text for the specified connection status state.
+* `- (void)setStatusTextColor:(UIColor *)fontColor forConnectionStatus:(DUXBetaRTKConnectionStatus)status;` Set the color of the connection status text for the specified connection status state.
 
-* `- (UIColor *)getStatusTextColorForConnectionStatus:(DUXRTKConnectionStatus)status;` Get the color of the connection status text for the specified connection status state.
+* `- (UIColor *)getStatusTextColorForConnectionStatus:(DUXBetaRTKConnectionStatus)status;` Get the color of the connection status text for the specified connection status state.
 </details>
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The RTK Satellite Status widget provides the following hooks:
-1. `RTKSatelliteStatusWidgetModelState` - Provides hooks in events received by the widget from the widget model.
+1. `RTKSatelliteStatusModelState` - Provides hooks in events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
-  * `+ (instancetype)rtkConnectedUpdate:(BOOL)isConnected;` - Event when the RTK connected state is updated.
-  * `+ (instancetype)rtkStateUpdate:(DJIRTKState *)rtkState;`  - Event when the RTK state is updated.
-  * `+ (instancetype)modelUpdate:(NSString *)modelName;` - Event when the product model is updated.
-  * `+ (instancetype)rtkSignalUpdate:(DJIRTKReferenceStationSource)rtkReferenceSource;` - Event when the RTK reference source is updated.
-  * `+ (instancetype)standardDeviationUpdate:(DJILocationStandardDeviation *)locationStandardDeviation;` - Event when the standard deviation is updated.
-  * `+ (instancetype)baseStationStatusUpdate:(DUXRTKConnectionStatus)connectionStatus;`- Event when the RTK base station status is updated.
-  * `+ (instancetype)rtkNetRTCMStatusUpdate:(DJIRTKNetworkServiceState *)networkServiceState;` - Event when the network service status is updated.
+  * `+ (instancetype)rtkConnectionUpdated:(BOOL)isConnected;` - Event when the RTK connected state is updated.
+  * `+ (instancetype)rtkStateUpdated:(DJIRTKState *)rtkState;`  - Event when the RTK state is updated.
+  * `+ (instancetype)modelUpdated:(NSString *)modelName;` - Event when the product model is updated.
+  * `+ (instancetype)rtkSignalUpdated:(DJIRTKReferenceStationSource)rtkReferenceSource;` - Event when the RTK reference source is updated.
+  * `+ (instancetype)standardDeviationUpdated:(DJILocationStandardDeviation *)locationStandardDeviation;` - Event when the standard deviation is updated.
+  * `+ (instancetype)rtkBaseStationStateUpdated:(DUXBetaRTKConnectionStatus)connectionStatus;`- Event when the RTK base station status is updated.
+  * `+ (instancetype)rtkNetworkServiceStateUpdated:(DJIRTKNetworkServiceState *)networkServiceState;` - Event when the network service status is updated.

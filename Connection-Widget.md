@@ -63,6 +63,6 @@ widget.disconnectedImage = [UIImage imageNamed:@"Disconnected.png"];
 </details>
 
 ### Hooks
-The widget provides hooks for users to add functionality based on state changes in the widget. The Connection widget provides the following hook `DUXBetaConnectionWidgetState`:
+The widget provides hooks for users to add functionality based on state changes in the widget. The Connection widget provides the following hook `ConnectionWidgetState`:
 
 `+ (instancetype)productConnected:(BOOL)isConnected` - Method called when the product is connected or disconnected.

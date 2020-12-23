@@ -21,7 +21,7 @@ To create the widget using storyboard, use the object library to drag a containe
 
 [[Images/BatteryWidgetImages/storyboard_init.png]]
 
-Following this, make sure to change the class of the child view controller to DUXBetaFlightModeWidget. From here you can create the constraints on the container view using Flight Mode Widget's widgetSizeHint property.
+Following this, make sure to change the class of the child view controller to `DUXBetaFlightModeWidget`. From here you can create the constraints on the container view using Flight Mode Widget's `widgetSizeHint` property.
 
 ## Customizations
 

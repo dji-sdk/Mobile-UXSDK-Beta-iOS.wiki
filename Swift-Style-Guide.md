@@ -84,14 +84,14 @@ For the above example using `UIGestureRecognizer`, 1 is unambiguous and preferre
 
 ### Class Prefixes
 
-Swift types are automatically namespaced by the module that contains them and you should not add a class prefix such as RW. If two names from different modules collide you can disambiguate by prefixing the type name with the module name. However, only specify the module name when there is possibility for confusion, which should be rare.
+Swift types are automatically namespaced by the module that contains them, so the prefix is not enforced by the language. Since our codebase is a mixing between Objective-C and Swift, for the moment, we prefer adding the `DUXBeta` to Swift class names in order to have the code aligned with the Objective-C side.
 
 <details>
 
 ```swift
 import SomeModule
 
-let myClass = MyModule.UsefulClass()
+let myClass = MyModule.DUXBetaUsefulClass()
 ```
 </details>
 

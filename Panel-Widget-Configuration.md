@@ -5,55 +5,55 @@
    * [Titlebar](#Titlebar-configuration-for-Toolbar-and-List-panels)
    * [Toolbar](#Toolbar-configuration)
 
-Panels are configured using an instance of DUXPanelWidgetConfiguration when they are created. The configuration object is created and passed to the newly created panel widget where it is applied. The methods used to set configuration parameters are designed to work together as stand alone or using method chaining, allowing all configuration to be done in a single statement.
+Panels are configured using an instance of DUXBetaPanelWidgetConfiguration when they are created. The configuration object is created and passed to the newly created panel widget where it is applied. The methods used to set configuration parameters are designed to work together as stand alone or using method chaining, allowing all configuration to be done in a single statement.
 
 The configuration object is generalized for all panel types, therefore not all methods will be used to configure any particular panel.
 
 # General configuration of type and orientation
 
-Panel Types which are used by both DUXPanelWidgetConfiguration constructors are:
+Panel Types which are used by both DUXBetaPanelWidgetConfiguration constructors are:
 
 |Type|Description|
 |---|---|
-| DUXPanelTypeBar | A bar of widgets, useful for a status bar along one edge of a screen or inside another container. BarPanelWidgets have at left/right or top/bottom section |
-| DUXPanelTypeToolbar | A ToolbarPanelWidget |
-| DUXPanelTypeList | A ListPanelWidget for displaying a list of widgets, vertically oriented |
+| DUXBetaPanelTypeBar | A bar of widgets, useful for a status bar along one edge of a screen or inside another container. Bar Panel Widgets have at left/right or top/bottom section |
+| DUXBetaPanelTypeToolbar | A Toolbar Panel Widget |
+| DUXBetaPanelTypeList | A List Panel Widget for displaying a list of widgets, vertically oriented |
 
 
 Panel variants apply only to non-list panels and are passed to the first constructor. The variants are:
 
 | Variant | Description |
 |---|---|
-| DUXPanelVariantHorizontal | Orientation for a horizontal BarPanelWidget panel |
-| DUXPanelVariantVertical | Orientation for a vertical BarPanelWidget |
-| DUXPanelVariantTop | Specifies a ToolbarPanelWidget with the tools along the top edge of the panel |
-| DUXPanelVariantLeft | A ToolbarPanelWidget with the tools along the left edge of the panel |
-| DUXPanelVariantRight | A ToolbarPanelWidget with the tools along the right edge of the panel |
-| DUXPanelVariantList | This variant is used for list panels only and must be used for ListPanelWidgets |
+| DUXBetaPanelVariantHorizontal | Orientation for a horizontal Bar Panel Widget panel |
+| DUXBetaPanelVariantVertical | Orientation for a vertical Bar Panel Widget |
+| DUXBetaPanelVariantTop | Specifies a Toolbar Panel Widget with the tools along the top edge of the panel |
+| DUXBetaPanelVariantLeft | A Toolbar Panel Widget with the tools along the left edge of the panel |
+| DUXBetaPanelVariantRight | A Toolbar Panel Widget with the tools along the right edge of the panel |
+| DUXBetaPanelVariantList | This variant is used for list panels only and must be used for List Panel Widgets |
 
 
 For ListPanelWidget configuration, the second init method is called, passing one of the following parameters to define the list type:
 | List Type | Description |
 |---|---|
-| DUXListNone | Unused |
-| DUXListSelectOne | A sub-list allowing the user to select a single option item in the list |
-| DUXListSelectOneAndReturn | A sub-list allowing a single option to be selected, will dismiss, and then return the selection to the parent list |
-| DUXListWidgets | A list created by passing in instantiated widgets only |
-| DUXListWidgetNames | A list consisting of widget class names. The widgets are then created by the list panel without further configuration |
-| DUXListSingleWidget | A list which only has a single widget in it. Useful as a sub-list for configuring options of a parent list item |
+| DUXBetaListNone | Unused |
+| DUXBetaListSelectOne | A sub-list allowing the user to select a single option item in the list |
+| DUXBetaListSelectOneAndReturn | A sub-list allowing a single option to be selected, will dismiss, and then return the selection to the parent list |
+| DUXBetaListWidgets | A list created by passing in instantiated widgets only |
+| DUXBetaListWidgetNames | A list consisting of widget class names. The widgets are then created by the list panel without further configuration |
+| DUXBetaListSingleWidget | A list which only has a single widget in it. Useful as a sub-list for configuring options of a parent list item |
 
 The available methods for configuration are:
 
 #### Swift
 ```swift
-init(type: DUXPanelType, variant: DUXPanelVariant)
-init(type: DUXPanelType, listKind: DUXListType)
+init(type: DUXBetaPanelType, variant: DUXBetaPanelVariant)
+init(type: DUXBetaPanelType, listKind: DUXBetaListType)
 ```
 
 #### Objective-C
 ```objective-c
-- (instancetype)init:(DUXPanelType)type variant:(DUXPanelVariant)variant;
-- (instancetype)init:(DUXPanelType)type variant:(DUXListType)variant;
+- (instancetype)init:(DUXBetaPanelType)type variant:(DUXBetaPanelVariant)variant;
+- (instancetype)init:(DUXBetaPanelType)type variant:(DUXBetaListType)variant;
 ```
 
 # Specific area configurations
@@ -64,7 +64,7 @@ init(type: DUXPanelType, listKind: DUXListType)
 ```swift
 func configureColors(background: UIColor, border: UIColor, title: UIColor,
              titleBarBackground: UIColor, selection: UIColor, toolbarBackground: UIColor,
-                    toolbarTint: UIColor) -> DUXPanelWidgetConfiguration
+                    toolbarTint: UIColor) -> DUXBetaPanelWidgetConfiguration
 ```
 #### Objective-C
 ```objective-c
@@ -94,8 +94,8 @@ The titlebar title can be aligned either to the leading side (left side on most 
 ## Titlebar Alignment Constants
 | Constant | Poitioning |
 |---|---|
-| DUXPanelTitleBarAlignmentCenter | Centered in titlebar |
-| DUXPanelTitleBarAlignmentLeading | Leading (normally left) aligned, always leaving space for a back button |
+| DUXBetaPanelTitleBarAlignmentCenter | Centered in titlebar |
+| DUXBetaPanelTitleBarAlignmentLeading | Leading (normally left) aligned, always leaving space for a back button |
 
 
 ## Titlebar configuration method
@@ -103,14 +103,14 @@ The titlebar title can be aligned either to the leading side (left side on most 
 ```swift
 func configureTitlebar(visible: Bool, withCloseBox: Bool, withBackButton: Bool,
                          title: String, titleHeight: CGFloat,
-                titleAlignment: DUXPanelTitleBarAlignment) -> DUXPanelWidgetConfiguration
+                titleAlignment: DUXBetaPanelTitleBarAlignment) -> DUXBetaPanelWidgetConfiguration
 ```
 
 #### Objetive-C
 ```objective-c
 - (instancetype)configureTitleBar:(BOOL)visible withCloseBox:(BOOL)hasClosebox
                    withBackButton:(BOOL)hasBackButton title(NSString*)titleString
-                      titleHeight:(CGFloat)titlebarHeight titleAlignment:(DUXPanelTitleBarAlignment)alignment;
+                      titleHeight:(CGFloat)titlebarHeight titleAlignment:(DUXBetaPanelTitleBarAlignment)alignment;
 ```
 
 This method is used to configure all the settings for the titlebar which will appear on a ListPanelWidget or ToolbarPanelWidget. In Swift the only non-optional parameter is for visible, which controls the visibility of the titlebar.
@@ -123,13 +123,13 @@ Default values for the title bar settings if not configured or supplied to the S
 | withBackButton | **NO** |
 | title | **Empty string**          v
 | titleHeight | **32 points** (This is the height of the titlebar, not the actual title) |
-| titleAlignment | **DUXPanelTitleBarAlignmentCenter** |
+| titleAlignment | **DUXBetaPanelTitleBarAlignmentCenter** |
 
 ## Toolbar configuration 
 
 #### Swift
 ```swift
-func configureToolbar(dimension: CGFloat) -> DUXPanelWidgetConfiguration
+func configureToolbar(dimension: CGFloat) -> DUXBetaPanelWidgetConfiguration
 ```
 
 #### Objective-C

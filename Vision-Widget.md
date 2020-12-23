@@ -1,9 +1,9 @@
-The VisionWidget shows the current state of the vision system. There are two different vision systems that are used by different aircraft. Older aircraft use the VisionSystemStatus which has three states that indicate whether the system is enabled and working correctly. Newer aircraft such as the Mavic 2 and Mavic 2 Enterprise have an omnidirectional vision system, which means they use statuses that begin with "DUXBetaVisionStatusOmni" to indicate which directions are enabled and working correctly.
+The `DUXBetaVisionWidget` shows the current state of the vision system. There are two different vision systems that are used by different aircraft. Older aircraft use the `DUXBetaVisionSystemStatus` which has three states that indicate whether the system is enabled and working correctly. Newer aircraft such as the Mavic 2 and Mavic 2 Enterprise have an omnidirectional vision system, which means they use statuses that begin with `DUXBetaVisionStatusOmni` to indicate which directions are enabled and working correctly.
 
 [[/Images/VisionWidgetImages/vision_widget.gif|Vision Widget]]
 [[Images/VisionWidgetImages/vision_widget_omni.gif|Vision Widget for omnidirectional vision systems]]
 
-## **VisionSystemStatus states**
+## **DUXBetaVisionSystemStatus states**
 |Image|State|Description|
 |---|---|---|
 |[[Images/VisionWidgetImages/visionEnabled.png\|Normal\|width=60px]] | `DUXBetaVisionStatusNormal` | The vision system is functioning normally.|
@@ -61,7 +61,7 @@ visionWidget.setImage(UIImage(named: "CustomVisionDisabled")!, for: .disabled)
 
 * `@property (nonatomic, strong) UIColor *disconnectedIconColor;` The color of the vision icon when the product is disconnected.
 
-* `- (void)setImage:(UIImage *)image forVisionStatus:(DUBetaVisionStatus)status;` Set image for given vision status.
+* `- (void)setImage:(UIImage *)image forVisionStatus:(DUXBetaVisionStatus)status;` Set image for given vision status.
 
 * `- (UIImage *)imageForVisionStatus:(DUXBetaVisionStatus)status;` Get image for given vision status.
 
@@ -69,11 +69,11 @@ visionWidget.setImage(UIImage(named: "CustomVisionDisabled")!, for: .disabled)
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The GPS signal widget provides the following hooks
-1. `DUXBetaVisionWidgetModelState` - Provides hooks for events received by the widget from the widget model.
+1. `VisionModelState` - Provides hooks for events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
-  * `+ (instancetype)visionSystemStatusUpdate:(DUXBetaVisionStatus)visionStatus;` - Event when visionSystemStatus is updated.
-  * `+ (instancetype)userAvoidanceEnabledUpdate:(BOOL)isUserAvoidanceEnabled;` - Event when user avoidance is enabled or disabled.
-  * `+ (instancetype)visibilityUpdate:(BOOL)isVisible;` - Event when the visibility of the widget changes based on whether the product supports it or not.
+  * `+ (instancetype)visionSystemStatusUpdated:(DUXBetaVisionStatus)visionStatus;` - Event when visionSystemStatus is updated.
+  * `+ (instancetype)userAvoidanceEnabledUpdated:(BOOL)isUserAvoidanceEnabled;` - Event when user avoidance is enabled or disabled.
+  * `+ (instancetype)visibilityUpdated:(BOOL)isVisible;` - Event when the visibility of the widget changes based on whether the product supports it or not.
 
-2. `DUXBetaVisionWidgetUIState` - Provides hooks for events received by the widget from user interactions.
-  * `+ (instancetype)widgetClick;` - Event when user taps the widget.
+2. `VisionUIState` - Provides hooks for events received by the widget from user interactions.
+  * `+ (instancetype)widgetTapped;` - Event when user taps the widget.

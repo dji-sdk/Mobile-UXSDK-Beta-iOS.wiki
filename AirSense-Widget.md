@@ -121,14 +121,14 @@ airSenseWidget.emptyCheckboxImage = [UIImage imageNamed:@"radioButtonOn"];
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The AirSense widget provides the following hooks
-1. `AirSenseWidgetModelState` - Provides hooks for events received by the widget from the widget model.
 
+1. `AirSenseModelState` - Provides hooks for events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
-  * `+ (instancetype)airSenseConnected:(BOOL)isAirSenseConnected;` - Event when AirSense is connected or disconnected.
-  * `+ (instancetype)airSenseWarningLevelUpdate:(NSNumber *)warningLevel;` - Event when the AirSense warning level changes.
-  * `+ (instancetype)airSenseWarningStateUpdate:(NSNumber *)warningState;` - Event when the AirSense state changes.
-2. `AirSenseWidgetUIState` - Provides hooks for events received by the widget from user interactions.
-  * `+ (instancetype)warningDialogDismiss;` - Event when user dismisses the warning dialog.
-  * `+ (instancetype)termsLinkTap;` - Event when user taps the terms link.
-  * `+ (instancetype)termsDialogDismiss;` - Event when user dismisses the terms dialog.
-  * `+ (instancetype)dontShowAgainCheckBoxTap:(BOOL)isChecked;` - Event when user selects or deselects the don't show again checkbox.
+  * `+ (instancetype)airSenseWarningStateUpdate:(NSNumber *)warningState;` - Sends an NSNumber containing the AirSense warning state as an integer.
+
+2. `AirSenseUIState` - Provides hooks for events received by the widget from user interactions.
+  * `+ (instancetype)dialogDisplayed:(id)info;` - Sends the string identifier for a dialog being displayed (usually in response to a button tap or edit value update).
+  * `+ (instancetype)dialogActionConfirmed:(id)info;` - Sends the string identifier for a dialog after the OK/Confirmation button was tapped in the displayed dialog.
+  * `+ (instancetype)dialogActionDismissed:(id)info;` - Sends the string identifier for a dialog after the Cancel/Dismiss button was tapped in the displayed dialog.
+  * `+ (instancetype)termsLinkTapped;` - Event when user taps the terms link.
+  * `+ (instancetype)dontShowAgainCheckBoxTapped:(BOOL)isChecked;` - Event when user selects or deselects the don't show again checkbox.

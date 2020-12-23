@@ -1,5 +1,5 @@
 The compass widget aggregates the attitude and location data received from the aircraft into one widget.
-This includes the following -
+This includes the following:
 * Position of the aircraft relative to the pilot
 * Distance of the aircraft from the pilot
 * Heading of the aircraft relative to the pilot
@@ -8,7 +8,7 @@ This includes the following -
 * Attitude (roll, pitch and yaw) of the aircraft
 * Yaw of the gimbal
 
-[[Images/DashboardWidgetImages/CompassWidget.gif]]
+[[/Images/CompassWidget/CompassWidget.gif]]
 
 ## Usage
 
@@ -49,7 +49,6 @@ compassWidget.aircraftImage = [UIImage imageNamed:@"customAircraftImage"];
 compassWidget.visionConeImage = [UIImage imageNamed:@"customVisionConeImage"];
 compassWidget.northIconImage = [UIImage imageNamed:@"customNorthIconImage"];
 compassWidget.homeIconImage = [UIImage imageNamed:@"customHomeIconImage"];
-
 
 compassWidget.compassBackgroundColor = [UIColor purpleColor];
 compassWidget.horizonColor = [UIColor orangeColor];

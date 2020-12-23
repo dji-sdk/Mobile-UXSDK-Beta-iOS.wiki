@@ -1,1 +1,1 @@
-_DJI UX SDK Version 5 Beta 3_
+_DJI UX SDK Version 5 Beta 4_

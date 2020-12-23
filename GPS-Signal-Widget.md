@@ -105,12 +105,12 @@ gpsWidget.satelliteCountNumberColor = [UIColor blackColor];
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The GPS signal widget provides the following hooks
-1. `GPSSignalWidgetModelState` - Provides hooks for events received by the widget from the widget model.
+1. `GPSSignalModelState` - Provides hooks for events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
-  * `+ (instancetype)gpsSignalQualityUpdate:(NSInteger)signalQuality;` - Event when GPS signal quality changes.
-  * `+ (instancetype)satelliteCountUpdate:(NSInteger)satelliteCount;` - Event when displayed satellite count changes.
-  * `+ (instancetype)isRTKEnabledUpdate:(BOOL)isRTKEnabled;` - Event when RTK becomes enabled or disabled.
-  * `+ (instancetype)isRTKAccurateUpdate:(BOOL)isRTKAccurate;` - Event when RTK becomes accurate or inaccurate.
+  * `+ (instancetype)gpsSignalQualityUpdated:(NSInteger)signalQuality;` - Event when GPS signal quality changes.
+  * `+ (instancetype)satelliteCountUpdated:(NSInteger)satelliteCount;` - Event when displayed satellite count changes.
+  * `+ (instancetype)rtkEnabledUpdated:(BOOL)isRTKEnabled;` - Event when RTK becomes enabled or disabled.
+  * `+ (instancetype)rtkAccurateUpdated:(BOOL)isRTKAccurate;` - Event when RTK becomes accurate or inaccurate.
 
-2. `GPSSignalWidgetUIState` - Provides hooks for events received by the widget from user interactions.
-  * `+ (instancetype)widgetClick;` - Event when user taps the widget.
+2. `GPSSignalUIState` - Provides hooks for events received by the widget from user interactions.
+  * `+ (instancetype)widgetTapped;` - Event when user taps the widget.

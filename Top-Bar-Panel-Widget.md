@@ -21,11 +21,11 @@ The top bar panel is seen as below:
 
 **Disconnected State**
 
-<kbd>[[/Images/TopBarWidget/TopBarDisconnected.png\|width=2000px]]</kbd> 
+<kbd>[[/Images/TopBarWidget/TopBarDisconnected.png\|width=2000px]]</kbd>
 
 **Connected State**
 
-<kbd>[[/Images/TopBarWidget/TopBarConnected.png\|width=2000px]]</kbd> 
+<kbd>[[/Images/TopBarWidget/TopBarConnected.png\|width=2000px]]</kbd>
 
 
 ## Usage
@@ -35,7 +35,7 @@ This is a good example of how you can create a self contained bar panel widget. 
 #### Swift
 ```swift
 public override func defaultConfigurationSetup() {
-    let config = DUXPanelWidgetConfiguration(type:.bar, variant:.horizontal)
+    let config = DUXBetaPanelWidgetConfiguration(type:.bar, variant:.horizontal)
     let _ = configure(config)
 }
 ```
@@ -43,7 +43,7 @@ public override func defaultConfigurationSetup() {
 #### Objective-C
 ```Objective-C
 - (void)defaultConfigurationSetup {
-    DUXPanelWidgetConfiguration *configuration = [[DUXPanelWidgetConfiguration alloc] initWithType:DUXPanelTypeBar variant:DUXPanelVariantHorizontal];
+    DUXBetaPanelWidgetConfiguration *configuration = [[DUXBetaPanelWidgetConfiguration alloc] initWithType:DUXBetaPanelTypeBar variant:DUXBetaPanelVariantHorizontal];
     [self configure:configuration];
 }
 ```
@@ -52,13 +52,13 @@ In order to instantiate and use this widget, do the following:
 
 #### Swift
 ```swift
-let topBarWidget = DUXTopBarWidget()
+let topBarWidget = DUXBetaTopBarWidget()
 topBarWidget.install(in: self)
 ```
 
 #### Objective-C
 ```Objective-C
-DUXTopBarWidget *topBarWidget = [[DUXTopBarWidget alloc] init];
+DUXBetaTopBarWidget *topBarWidget = [[DUXBetaTopBarWidget alloc] init];
 [topBarWidget installInViewController:self];
 ```
 
@@ -67,17 +67,17 @@ DUXTopBarWidget *topBarWidget = [[DUXTopBarWidget alloc] init];
 The widget supports all the customizations that its parent [[Bar Panel Widget|BarPanelWidget]] supports. Individual elements of the panel can also be customized using the properties exposed by the top bar panel.
 
 ### APIs
-<details> 
+<details>
 <summary markdown="span">List of the customization APIs</summary>
 
-* `let systemStatusWidget: DUXSystemStatusWidget` - Instance of [[System Status Widget | System-Status-Widget]].
-* `let flightModeWidget: DUXFlightModeWidget` - Instance of [[Flight Mode Widget| Flight-Mode-Widget]]. 
-* `let simulatorIndicatorWidget: DUXSimulatorIndicatorWidget` - Instance of [[Simulator Indicator Widget| Simulator-Indicator-Widget]]. 
-* `let airSenseWidget: DUXAirSenseWidget` - Instance of [[AirSense Widget| AirSense-Widget]]. 
-* `let gpsSignalWidget: DUXGPSSignalWidget` - Instance of [[GPS Signal Widget| GPS-Signal-Widget]].
-* `let visionWidget: DUXVisionWidget` - Instance of [[Vision Widget| Vision-Widget]]. 
-* `let remoteControllerSignalWidget: DUXRemoteControllerSignalWidget` - Instance of [[Remote Controller Signal Widget | Remote-Controller-Signal-Widget]].
-* `let videoSignalWidget: DUXVideoSignalWidget` - Instance of [[Video Signal Widget | Video-Signal-Widget]].
-* `let batteryWidget: DUXBatteryWidget` - Instance of [[Battery Widget | Battery-Widget]]. 
-* `let connectionWidget: DUXConnectionWidget` - Instance of [[Connection Widget | Connection-Widget]].
+* `let systemStatusWidget: DUXBetaSystemStatusWidget` - Instance of [[System Status Widget | System-Status-Widget]].
+* `let flightModeWidget: DUXBetaFlightModeWidget` - Instance of [[Flight Mode Widget| Flight-Mode-Widget]].
+* `let simulatorIndicatorWidget: DUXBetaSimulatorIndicatorWidget` - Instance of [[Simulator Indicator Widget| Simulator-Indicator-Widget]].
+* `let airSenseWidget: DUXBetaAirSenseWidget` - Instance of [[AirSense Widget| AirSense-Widget]].
+* `let gpsSignalWidget: DUXBetaGPSSignalWidget` - Instance of [[GPS Signal Widget| GPS-Signal-Widget]].
+* `let visionWidget: DUXBetaVisionWidget` - Instance of [[Vision Widget| Vision-Widget]].
+* `let remoteControllerSignalWidget: DUXBetaRemoteControllerSignalWidget` - Instance of [[Remote Controller Signal Widget | Remote-Controller-Signal-Widget]].
+* `let videoSignalWidget: DUXBetaVideoSignalWidget` - Instance of [[Video Signal Widget | Video-Signal-Widget]].
+* `let batteryWidget: DUXBetaBatteryWidget` - Instance of [[Battery Widget | Battery-Widget]].
+* `let connectionWidget: DUXBetaConnectionWidget` - Instance of [[Connection Widget | Connection-Widget]].
 </details>

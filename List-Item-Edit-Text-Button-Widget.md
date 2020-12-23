@@ -18,14 +18,14 @@ required init?(coder: NSCoder) {
 #### Objective-C
 ```objective-c
 - (instancetype)init {
-    if (self = [super init:DUXListItemOnlyEdit]) {
+    if (self = [super init:DUXBetaListItemOnlyEdit]) {
         // Instantiate other variables
     }
     return self;
 }
 
 - (instancetype)initWithCoder:(NSCoder *)coder {
-    if (self = [super init:DUXListItemOnlyEdit]) {
+    if (self = [super init:DUXBetaListItemOnlyEdit]) {
         // Instantiate other variables
     }
     return self;
@@ -34,14 +34,14 @@ required init?(coder: NSCoder) {
 
 The **WidgetType** supports two values:
 
-### DUXListItemOnlyEdit 
+### DUXBetaListItemOnlyEdit
 <kbd>[[/Images/ListItemsWidgets/BaseWidgets/ListItemEdit.png|BaseWidgets|width=800px]]</kbd>
 
 It inherits the title icon and title text and its customizations from the [[List Item Title Widget| List-Item-Base-Widgets#List-Item-Title-Widget]]. Additionally it provides an edit text to enter value and a label to show hint. The widget supports all the [edit text customizations](#edit-text-customizations) and [hint customizations](#hint-customizations) mentioned below.
 
 Example of the widget is [[Max Altitude | Max-Altitude-List-Item-Widget]]
 
-### DUXListItemEditAndButton
+### DUXBetaListItemEditAndButton
 
 <kbd>[[/Images/ListItemsWidgets/BaseWidgets/ListItemEditButton.png|BaseWidgets|width=800px]]</kbd>
 
@@ -57,7 +57,7 @@ The UI elements can be customized to match the style of the user's application. 
 <summary markdown="span">List of the customization APIs</summary>
 
 * `BOOL enableEditField;` - Flag indicating if the edit field is enabled.
-* `DUXKeyBoardChangedState keyboardChangedStatusBlock;` - Executable code block which will be called when the keyboard appears or disappears on screen.
+* `DUXBetaKeyBoardChangedState keyboardChangedStatusBlock;` - Executable code block which will be called when the keyboard appears or disappears on screen.
 * `UIColor *editTextColor;` - The border color for the edit text field when enabled.
 * `UIColor *editTextDisabledColor;` - The border color for the edit text field when disabled.
 * `UIColor *editTextBorderColor;` - The border color for the edit text field when enabled.
@@ -68,7 +68,7 @@ The UI elements can be customized to match the style of the user's application. 
 * `- (void)setEditFieldWidthHint:(CGFloat)editWidthHint;` - Set the desired width for the edit text field. The value set here is used when initially creating the widget.
 * `- (void)setEditFieldWidth:(CGFloat)editWidth;` - Set the desired width for the edit text field. 
 * `- (void)setEditFieldValuesMin:(NSInteger)minValue maxValue:(NSInteger)maxValue;` - Set a minimum and maximum value for the integer value of the text field.
-* `- (void)setTextChangedBlock:(DUXTextInputChangeBlock)newBlock;` - Set a custom executable block to be called when the edit text field changes.
+* `- (void)setTextChangedBlock:(DUXBetaTextInputChangeBlock)newBlock;` - Set a custom executable block to be called when the edit text field changes.
 
 </details>
 
@@ -109,7 +109,8 @@ The UI elements can be customized to match the style of the user's application. 
 * `- (UIColor *)getButtonColorForUIControlState:(UIControlState)controlState;` - Get the color for drawing any subclass button for the given control state.
 * `- (void)setButtonBorderColor:(UIColor *)buttonColor forUIControlState:(UIControlState)controlState;` - Set the color for drawing any subclass button border for the given control state.
 * `- (UIColor *)getButtonBorderColorForUIControlState:(UIControlState)controlState;` - Get the color for drawing any subclass button border for the given control state.
-
+* `- (void)setButtonBackgroundColor:(UIColor *)buttonBackgroundColor forUIControlState:(UIControlState)controlState;` - Set the color for drawing the button background fill of any subclass button for the given control state.
+* `- (UIColor *)getButtonBackgroundColorForUIControlState:(UIControlState)controlState;` - Get the color for filling the background of any subclass button for the given controlState.
 </details>
 
 ## Hooks
@@ -121,7 +122,6 @@ The List Item Edit text widget provides the following hooks:
 1. `ListItemEditTextModelState` - Provides hooks in events received by the widget from the user interface interactions. It inherits [[ListItemTitleModelState | List-Item-Base-Widgets#Hooks]] and it adds no other hooks.
 
 2. `ListItemEditTextUIState` - Provides hooks in events received by the widget from the user interface interactions. It inherits [[ListItemTitleUIState | List-Item-Base-Widgets#Hooks]] and it adds the following hooks:
-  * `+ (instancetype)editBeginsUpdate;` - Event sent when the edit is starting. Always sends YES/true.
-  * `+ (instancetype)editEndsUpdate;` - Event sent when the edit is ending. Always sends YES/true.
+  * `+ (instancetype)editStarted;` - Event sent when the edit is starting. Always sends YES/true.
+  * `+ (instancetype)editFinished;` - Event sent when the edit is ending. Always sends YES/true.
   * `+ (instancetype)buttonTapped;` - Event sent when the button is tapped. Always sends YES/true.
-  * `+ (instancetype)buttonStateChanged:(BOOL)newState;` - Event sent when the widget button changes its enabled state.

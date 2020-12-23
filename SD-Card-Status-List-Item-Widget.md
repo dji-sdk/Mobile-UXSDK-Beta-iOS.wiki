@@ -1,4 +1,4 @@
-SD Card Status List Item Widget is a [[DUXListItemLabelAndButton|List-Item-Label-Button-Widget#DUXListItemLabelAndButton]] type of widget which will display the remaining capacity of the SD card and [SDCardOperationState](https://developer.dji.com/api-reference/ios-api/Components/Camera/DJICamera.html?search=sdcardoperationstate&i=0&#djicamera_djicamerasdcardoperationstate_inline). 
+SD Card Status List Item Widget is a [[DUXBetaListItemLabelAndButton|List-Item-Label-Button-Widget#DUXBetaListItemLabelAndButton]] type of widget which will display the remaining capacity of the SD card and [SDCardOperationState](https://developer.dji.com/api-reference/ios-api/Components/Camera/DJICamera.html?search=sdcardoperationstate&i=0&#djicamera_djicamerasdcardoperationstate_inline).
 
 Following are examples of the widget states:
 
@@ -34,43 +34,43 @@ It also provides an option to format the SD card. Tapping on the format button w
 
 ## Usage
 
-To add the SD card status list item widget to your `DUXSmartListModel` class, override `buildModelLists` and include `DUXSDCardStatusListItemWidget.dux_className()` or `[DUXSDCardStatusListItemWidget dux_className]` in your modelClassnameList:
+To add the SD card status list item widget to your `DUXBetaSmartListModel` class, override `buildModelLists` and include `DUXBetaSDCardStatusListItemWidget.duxbeta_className()` or `[DUXBetaSDCardStatusListItemWidget duxbeta_className]` in your modelClassnameList:
 
-### Swift Example 
+### Swift Example
 ```swift
-@objc open class MySmartListModel : DUXSmartListModel {
+@objc open class MySmartListModel : DUXBetaSmartListModel {
     @objc open override func buildModelLists() {
         super.buildModelLists()
-        self.modelClassnameList.append(DUXSDCardStatusListItemWidget.dux_className())
+        self.modelClassnameList.append(DUXBetaSDCardStatusListItemWidget.duxbeta_className())
     }
 }
 ```
 
 ### ObjC Example
 ```ObjC
-@interface DUXTestSmartListModel : DUXSmartListModel
+@interface DUXBetaTestSmartListModel : DUXBetaSmartListModel
 @end
 
-@implementation DUXTestSmartListModel
+@implementation DUXBetaTestSmartListModel
 - (void)buildModelLists {
     [super buildModelLists];
-    [self.modelClassnameList append:[DUXSDCardStatusListItemWidget dux_className]];
+    [self.modelClassnameList append:[DUXBetaSDCardStatusListItemWidget duxbeta_className]];
 }
 @end
 ```
 
 ## Customizations
 
-The UI elements can be customized to match the style of the user's application. The widget supports all the customizations that its parent, [[DUXListItemLabelAndButton|List-Item-Label-Button-Widget#DUXListItemLabelAndButton]] supports. An example of a customized SD card status list item widget in various states could look something like this:
+The UI elements can be customized to match the style of the user's application. The widget supports all the customizations that its parent, [[DUXBetaListItemLabelAndButton|List-Item-Label-Button-Widget#DUXBetaListItemLabelAndButton]] supports. An example of a customized SD card status list item widget in various states could look something like this:
 
 </kbd></kbd>[[/Images/SDCardStatusListItemWidget/CustomNotInserted.png| SDCardCustom |width=350px]]</kbd>
 
 </kbd>[[/Images/SDCardStatusListItemWidget/CustomNormal.png| SDCardCustom |width=350px]]</kbd>
 
-To get this effect we would use the following code: 
+To get this effect we would use the following code:
 
 
-### Swift Example 
+### Swift Example
 ```swift
 sdCardWidget.setButtonColor(.red, for: .normal)
 sdCardWidget.backgroundColor = .darkGray
@@ -83,10 +83,10 @@ sdCardWidget.backgroundColor = UIColor.darkGrayColor;
 sdCardWidget.titleColor = UIColor.blackColor;
 ```
 
-To customize the appearance of the dialogs presented when formatting SD cards, there are 3 different appearances of type DUXAlertViewAppearance, one per dialog which can be customized.
+To customize the appearance of the dialogs presented when formatting SD cards, there are 3 different appearances of type DUXBetaAlertViewAppearance, one per dialog which can be customized.
 
 ### Dialog Customization Properties
-<details open> 
+<details open>
 <summary markdown="span">List of the dialog properties for customization</summary>
 
  * `sdCardConfirmFormatAlertAppearance` - The customization object for the format confirmation dialog.
@@ -98,21 +98,21 @@ See [[Alerts Customization Overview|Alerts-Architecture#Alerts-Customization-Ove
 
 </kbd>[[/Images/SDCardStatusListItemWidget/SDCardCustomFormatAreYouSure.png|Format Confirmation|width= 300px]]</kbd>
 
-To get this effect we would use the following code: 
+To get this effect we would use the following code:
 
 
-### Swift Example 
+### Swift Example
 ```swift
-    sdCardWidget.sdCardConfirmFormatAlertAppearance.backgroundColor = .dux_grayColor
+    sdCardWidget.sdCardConfirmFormatAlertAppearance.backgroundColor = .duxbeta_grayColor
 ```
 ### ObjC Example
 ```ObjC
-    sdCardWidget.sdCardConfirmFormatAlertAppearance.backgroundColor = [UIColor dux_grayColor];
+    sdCardWidget.sdCardConfirmFormatAlertAppearance.backgroundColor = [UIColor duxbeta_grayColor];
 ```
 
 
 ### Hooks
-The widget provides hooks for the users to add functionality based on the state changes in the widget. 
+The widget provides hooks for the users to add functionality based on the state changes in the widget.
 
 The SD Card Status List Item widget provides the following hooks:
 
@@ -120,4 +120,4 @@ The SD Card Status List Item widget provides the following hooks:
   * `+ (instancetype)sdCardStatusCapacityChanged:(NSInteger)freeStorageChanged;` - Event when the SD card's remaining capacity changes.
   * `+ (instancetype)sdCardStateUpdated:(NSNumber *)operationState;` - Event when the [SDCardOperationState](https://developer.dji.com/api-reference/ios-api/Components/Camera/DJICamera.html?search=sdcardoperationstate&i=0&#djicamera_djicamerasdcardoperationstate_inline) is updated.
 
-2. `SDCardRStatusListWidgetUIState` - Provides hooks in events related to user interaction with the widget. It inherits from [[ListItemLabelButtonUIState |List-Item-Label-Button-Widget#Hooks]] and adds no other hooks.
+2. `SDCardStatusListWidgetUIState` - Provides hooks in events related to user interaction with the widget. It inherits from [[ListItemLabelButtonUIState |List-Item-Label-Button-Widget#Hooks]] and adds no other hooks.

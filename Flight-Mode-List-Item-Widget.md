@@ -1,4 +1,4 @@
-Flight Mode List Item Widget is a [[DUXListItemLabelOnly|List-Item-Label-Button-Widget#DUXListItemLabelOnly]] type of widget which will display the current [FlightMode](https://developer.dji.com/api-reference/ios-api/Components/FlightController/DJIFlightController_DJIFlightControllerCurrentState.html?search=flightmode&i=0&#djiflightcontroller_djiflightcontrollercurrentstate_flightmode_inline). Following are examples of the widget states:
+Flight Mode List Item Widget is a [[DUXBetaListItemLabelOnly|List-Item-Label-Button-Widget#DUXBetaListItemLabelOnly]] type of widget which will display the current [FlightMode](https://developer.dji.com/api-reference/ios-api/Components/FlightController/DJIFlightController_DJIFlightControllerCurrentState.html?search=flightmode&i=0&#djiflightcontroller_djiflightcontrollercurrentstate_flightmode_inline). Following are examples of the widget states:
 
 **Disconnected**
 
@@ -19,34 +19,34 @@ Flight Mode List Item Widget is a [[DUXListItemLabelOnly|List-Item-Label-Button-
 
 ## Usage
 
-To add the flight mode widget to your DUXSmartListModel class, override buildModelLists and include DUXFlightModeListItemWidget.duxbeta_className() or [DUXFlightModeWidget duxbeta_className] in your modelClassnameList:
+To add the flight mode widget to your DUXBetaSmartListModel class, override buildModelLists and include DUXBetaFlightModeListItemWidget.duxbeta_className() or [DUXBetaFlightModeWidget duxbeta_className] in your modelClassnameList:
 
 ### Swift Example
 ```swift
-@objc open class MySmartListModel : DUXSmartListModel {
+@objc open class MySmartListModel : DUXBetaSmartListModel {
     @objc open override func buildModelLists() {
         super.buildModelLists()
-        self.modelClassnameList.append(DUXFlightModeListItemWidget.duxbeta_className())
+        self.modelClassnameList.append(DUXBetaFlightModeListItemWidget.duxbeta_className())
     }
 }
 ```
 
 ### ObjC Example
 ```ObjC
-@interface DUXTestSmartListModel : DUXSmartListModel
+@interface DUXBetaTestSmartListModel : DUXBetaSmartListModel
 @end
 
-@implementation DUXTestSmartListModel
+@implementation DUXBetaTestSmartListModel
 - (void)buildModelLists {
     [super buildModelLists];
-    [self.modelClassnameList append:[DUXFlightModeListItemWidget duxbeta_className]];
+    [self.modelClassnameList append:[DUXBetaFlightModeListItemWidget duxbeta_className]];
 }
 @end
 ```
 
 ## Customizations
 
-The UI elements can be customized to match the style of the user's application. The widget supports all the customizations that its parent, [[DUXListItemLabelOnly |List-Item-Label-Button-Widget#DUXListItemLabelOnly]], supports. An example of a customized flight mode list item widget showing various flight modes could look something like this:
+The UI elements can be customized to match the style of the user's application. The widget supports all the customizations that its parent, [[DUXBetaListItemLabelOnly |List-Item-Label-Button-Widget#DUXBetaListItemLabelOnly]], supports. An example of a customized flight mode list item widget showing various flight modes could look something like this:
 
 **Disconnected**
 

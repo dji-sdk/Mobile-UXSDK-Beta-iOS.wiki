@@ -1,4 +1,4 @@
-Max Altitude List Item Widget is a [[DUXListItemOnlyEdit|List-Item-Edit-Text-Button-Widget#DUXListItemOnlyEdit]] type widget which will display the current value of the maximum altitude that the drone is restricted to fly at. The widget also provides functionality to modify this value. The user can tap on the value and edit it in the permitted range. The permitted range is shown next to the edit field as a hint.
+Max Altitude List Item Widget is a [[DUXBetaListItemOnlyEdit|List-Item-Edit-Text-Button-Widget#DUXBetaListItemOnlyEdit]] type widget which will display the current value of the maximum altitude that the drone is restricted to fly at. The widget also provides functionality to modify this value. The user can tap on the value and edit it in the permitted range. The permitted range is shown next to the edit field as a hint.
 
 Following are examples of the widget states:
 
@@ -22,44 +22,44 @@ If the user modifies the maximum altitude value to a value lower than the curren
 
 ## Usage
 
-To add the max altitude list item widget to your `DUXSmartListModel` class, override `buildModelLists` and include `DUXMaxAltitudeListItemWidget.dux_className()` or `[DUXMaxAltitudeListItemWidget dux_className]` in your modelClassnameList:
+To add the max altitude list item widget to your `DUXBetaSmartListModel` class, override `buildModelLists` and include `DUXBetaMaxAltitudeListItemWidget.duxbeta_className()` or `[DUXBetaMaxAltitudeListItemWidget duxbeta_className]` in your modelClassnameList:
 
-### Swift Example 
+### Swift Example
 ```swift
-@objc open class MySmartListModel : DUXSmartListModel {
+@objc open class MySmartListModel : DUXBetaSmartListModel {
     @objc open override func buildModelLists() {
         super.buildModelLists()
-        self.modelClassnameList.append(DUXMaxAltitudeListItemWidget.dux_className())
+        self.modelClassnameList.append(DUXBetaMaxAltitudeListItemWidget.duxbeta_className())
     }
 }
 ```
 
 ### ObjC Example
 ```ObjC
-@interface DUXTestSmartListModel : DUXSmartListModel
+@interface DUXBetaTestSmartListModel : DUXBetaSmartListModel
 @end
 
-@implementation DUXTestSmartListModel
+@implementation DUXBetaTestSmartListModel
 - (void)buildModelLists {
     [super buildModelLists];
-    [self.modelClassnameList append:[DUXMaxAltitudeListItemWidget dux_className]];
+    [self.modelClassnameList append:[DUXBetaMaxAltitudeListItemWidget duxbeta_className]];
 }
 @end
 ```
 
 ## Customizations
 
-The UI elements can be customized to match the style of the user's application. The widget supports all the customizations that its parent, [[DUXListItemOnlyEdit|List-Item-Edit-Text-Button-Widget#DUXListItemOnlyEdit]] supports. An example of a customized max altitude list item widget in various states could look something like this:
+The UI elements can be customized to match the style of the user's application. The widget supports all the customizations that its parent, [[DUXBetaListItemOnlyEdit|List-Item-Edit-Text-Button-Widget#DUXBetaListItemOnlyEdit]] supports. An example of a customized max altitude list item widget in various states could look something like this:
 
 </kbd>[[/Images/MaxAltitudeListItemWidget/MaxAltitudeDisconnectedCustom.png|MaxAltitudeDisconnectedCustom|width=350px]]</kbd>
 
 </kbd>[[/Images/MaxAltitudeListItemWidget/MaxAltitudeNormalCustom.png|MaxAltitudeNormalCustom|width=350px]]</kbd>
 
-To get this effect we would use the following code: 
+To get this effect we would use the following code:
 
 
 
-### Swift Example 
+### Swift Example
 ```swift
 maxHeightWidget.backgroundColor = .darkGray
 maxHeightWidget.titleColor = .black
@@ -71,14 +71,12 @@ maxHeightWidget.titleColor = UIColor.blackColor;
 ```
 
 ### Hooks
-The widget provides hooks for the users to add functionality based on the state changes in the widget. 
+The widget provides hooks for the users to add functionality based on the state changes in the widget.
 The max altitude list item widget provides the following hooks:
 
 1. `MaxAltitudeListItemModelState` - Provides hooks for events received by the widget from the widget model. It inherits from [[ListItemEditTextModelState |List-Item-Edit-Text-Button-Widget#Hooks]] and adds the following hooks:
-  * `+ (instancetype)maxAltitudeChange:(NSInteger)maxAltitude;` - Event when the max altitude level state is updated.
-  * `+ (instancetype)setMaxAltitudeSuccess;` - Event when setting the max altitude value is successful.
+  * `+ (instancetype)setMaxAltitudeSucceeded;` - Event when setting the max altitude value is successful.
   * `+ (instancetype)setMaxAltitudeFailed:(NSInteger)maxAltitude;` - Event when setting the max altitude value fails.
+  * `+ (instancetype)maxAltitudeChanged:(NSInteger)maxAltitude;` - Event when the max altitude level state is updated.
 
-2. `MaxAltitudeListItemUIState` - Provides hooks for events received by the widget from user interactions. It inherits from [[ListItemEditTextUIState |List-Item-Edit-Text-Button-Widget#Hooks]] and adds the following hooks:
-  * `+ (instancetype)invalidHeightRejected:(NSInteger)invalidHeightInMeters;` - Event when the user enters an invalid max altitude.
-  * `+ (instancetype)validHeightEntered:(NSInteger)validHeightInMeters;` - Event when the user enters a valid max altitude.
+2. `MaxAltitudeListItemUIState` - Provides hooks for events received by the widget from user interactions. It inherits from [[ListItemEditTextUIState |List-Item-Edit-Text-Button-Widget#Hooks]] and adds no aditional hooks.

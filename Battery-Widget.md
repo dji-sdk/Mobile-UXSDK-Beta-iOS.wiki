@@ -98,8 +98,8 @@ The widget can be customized by the user to serve their purpose and theme with t
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The Battery Widget provides the following hooks:
-1. `DUXBetaBatteryWidgetModelState` - Provides hooks for events received by the widget from the widget model.
+1. `BatteryWidgetModelState` - Provides hooks for events received by the widget from the widget model.
   * `+ (instancetype)productConnected:(BOOL)isConnected;` - Event when product is connected or disconnected.
-  * `+ (instancetype)batteryStateUpdate:(DUXBetaBatteryState *)batteryState;` - Event when the battery widget state changes.
-2. `DUXBetaBatteryWidgetUIState` - Provides hooks for events received by the widget from user interactions.
-  * `+ (instancetype)widgetTap;` - Event when user taps the widget.
+  * `+ (instancetype)batteryStateUpdated:(DUXBetaBatteryState *)batteryState;` - Event when the battery widget state changes.
+2. `BatteryWidgetUIState` - Provides hooks for events received by the widget from user interactions.
+  * `+ (instancetype)widgetTapped;` - Event when user taps the widget.
