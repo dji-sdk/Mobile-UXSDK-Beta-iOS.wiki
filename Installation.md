@@ -85,7 +85,7 @@ The [[Sample Code application|https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/t
 
 The UXSDK modules can be imported directly into a development workspace that can include any other projects. This approach also requires specifying a Podfile in order to add the UXSDK Beta 4 dependencies to `DJI-SDK-iOS` and `DJIWidget` frameworks.
 
-Let's take as an example this [[Sample App| https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/blob/master/UXSDKBetaSampleApp]]. Please observe the structure of the [[Podfile | https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/blob/master/UXSDKBetaSampleApp/Podfile]].
+Let's take as an example this [[Sample App| https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/blob/master/UXSDKBetaSampleApp]]. Please observe the structure of the [[Podfile | https://github.com/dji-sdk/Mobile-UXSDK-Beta-iOS/blob/master/UXSDKBetaSampleApp/DevelopmentPodfile]].
 
 1. Open Terminal and navigate to the `UXSDKBetaSampleApp` folder holding the Podfile file for your application.
 2. Use the command line pod tool to install the pods:
