@@ -7,18 +7,18 @@ To try out UX SDK Beta, include the following in your Podfile:
 ```ruby
 target 'TargetName' do
   use_frameworks!
-  pod 'DJI-UXSDK-iOS-Beta', '~> 0.4.0'
+  pod 'DJI-UXSDK-iOS-Beta', '~> 0.4.1'
 end
 ```
 This will install all the modules and dependencies specified by the DJI-UXSDK-iOS-Beta podspec, so the console log shows the following:
 
 ```ruby
 Installing DJI-SDK-iOS (4.14)
-Installing DJI-UXSDK-iOS-Beta (0.4.0)
-Installing DJI-UXSDK-iOS-Beta-Accessory (0.4.0)
-Installing DJI-UXSDK-iOS-Beta-Core (0.4.0)
-Installing DJI-UXSDK-iOS-Beta-Flight (0.4.0)
-Installing DJI-UXSDK-iOS-Beta-Map (0.4.0)
+Installing DJI-UXSDK-iOS-Beta (0.4.1)
+Installing DJI-UXSDK-iOS-Beta-Accessory (0.4.1)
+Installing DJI-UXSDK-iOS-Beta-Core (0.4.1)
+Installing DJI-UXSDK-iOS-Beta-Flight (0.4.1)
+Installing DJI-UXSDK-iOS-Beta-Map (0.4.1)
 Installing DJIWidget (1.6.4)
 ```
 
@@ -29,7 +29,7 @@ In order to install a single module, e.g. the Flight Module, include the followi
 ```ruby
 target 'TargetName' do
   use_frameworks!
-  pod 'DJI-UXSDK-iOS-Beta-Flight', '~> 0.4.0'
+  pod 'DJI-UXSDK-iOS-Beta-Flight', '~> 0.4.1'
 end
 ```
 
@@ -37,8 +37,8 @@ This installs the Flight Module along with the Core Module, that is a required d
 
 ```ruby
 Installing DJI-SDK-iOS (4.14)
-Installing DJI-UXSDK-iOS-Beta-Core (0.4.0)
-Installing DJI-UXSDK-iOS-Beta-Flight (0.4.0)
+Installing DJI-UXSDK-iOS-Beta-Core (0.4.1)
+Installing DJI-UXSDK-iOS-Beta-Flight (0.4.1)
 Installing DJIWidget (1.6.4)
 ```
 
@@ -52,7 +52,7 @@ UX SDK Beta supports mixing and matching of UX SDK APIs. To install both framewo
 ```ruby
 target 'TargetName' do
   use_frameworks!
-  pod 'DJI-UXSDK-iOS-Beta', '~> 0.4.0'
+  pod 'DJI-UXSDK-iOS-Beta', '~> 0.4.1'
   pod 'DJI-SDK-iOS', '~> 4.14'
   pod 'DJI-UXSDK-iOS', '~> 4.14'
   pod 'DJIWidget', '~> 1.6.4'

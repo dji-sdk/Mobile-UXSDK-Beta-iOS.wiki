@@ -9,15 +9,7 @@ This widget defines the UI elements that each list item should have.
 <kbd>[[/Images/ListItemsWidgets/BaseWidgets/ListItemTitle.png|BaseWidgets|width=800px]]</kbd>
 
 
-The UI elements can be customized to match the style of the user's application. The customizations can be done using attributes in XML or programmatically using the APIs.
-
-#### Attributes
-<details> 
-<summary markdown="span">List of the customizable XML attributes</summary>
-
-* `uxsdk_list_item_title` - The list item title string.
-
-</details>
+The UI elements can be customized to match the style of the user's application. The customizations can be done programmatically using the APIs.
 
 #### APIs
 <details> 
