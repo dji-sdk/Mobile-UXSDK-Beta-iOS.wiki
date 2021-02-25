@@ -86,6 +86,14 @@
 </details>
 
 <details open>
+<summary markdown="span"> Camera Core Module </summary>
+
+  * [[Camera Settings Indicator Widget | Camera-Settings-Indicator-Widget]]
+  * [[Photo Video Switch Widget | Photo-Video-Switch-Widget]]  
+
+</details>
+
+<details open>
 <summary markdown="span"> Flight Module </summary>
 
   * [[Return Home | Return-Home]]  

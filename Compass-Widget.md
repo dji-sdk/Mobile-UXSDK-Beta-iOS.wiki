@@ -1,14 +1,20 @@
 The compass widget aggregates the attitude and location data received from the aircraft into one widget.
 This includes the following:
-* Position of the aircraft relative to the pilot
-* Distance of the aircraft from the pilot
-* Heading of the aircraft relative to the pilot
-* True north relative to the pilot and the aircraft
-* The aircraft's last recorded home location
-* Attitude (roll, pitch and yaw) of the aircraft
-* Yaw of the gimbal
 
-[[/Images/CompassWidget/CompassWidget.gif]]
+|Image|Description|
+|-----|-----------|
+|[[/Images/CompassWidget/AircraftSymbol.png\|width=50px]]|Position within the widget represents position of the aircraft relative to the pilot. Rotation represents the yaw of the aircraft.|
+|[[/Images/CompassWidget/North.png\|width=50px]]|True north relative to the pilot and the aircraft.|
+|[[/Images/CompassWidget/Home.png\|width=50px]]|The aircraft's last recorded home location.|
+|[[/Images/CompassWidget/RCLocation.png\|width=50px]]|The pilot's position, determined by the location of the pilot's mobile device and the location of the RC.|
+|[[/Images/CompassWidget/GimbalYaw.png\|width=50px]]|Yaw of the gimbal.|
+|[[/Images/CompassWidget/CompassCircles.png\|width=200px]]|Concentric circles represent distance of the aircraft from the pilot, with each circle representing 100 meters. If the aircraft is farther than 400 meters, the aircraft icon will shrink and more rings will be added.|
+|[[/Images/CompassWidget/CompassPitchRoll.png\|width=200px]]|Height of the blue background represents the pitch of the aircraft. Rotation of the blue background represents the roll of the aircraft.|
+|[[/Images/CompassWidget/GimbalYaw.gif\|width=200px]]|Yaw of the gimbal relative to the aircraft yaw. If the yaw is greater than 190 degrees, a red indicator will appear, and if the yaw is greater than 270 degrees the red indicator will blink. |
+
+The center of the compass can be set to the pilot's location or the home location.
+
+[[/Images/CompassWidget/CompassWidget.gif\|width=300px]]
 
 ## Usage
 
@@ -23,57 +29,83 @@ If creating the widget through storyboard use the object library to drag a conta
 
 Following this make sure to change the class of the child view controller to be `DUXBetaCompassWidget`.  From here you can create the constraints on the container view using the Compass Widget's `widgetSizeHint` property.
 
-# Customizations
-The compass widget supports customization of its notch, aircraft, vision cone, north, and home image icons. Additional customizations include changing the compass background, horizon, border and stroke colors.
+## Customizations
 
-Try to get a different effect using the following code:
+The UI elements can be customized to match the style of the user's application.
+
+[[/Images/CompassWidget/CustomCompassWidget.gif\|width=300px]]
+
+The compass widget user interface implementation is handled completely by the `DUXBetaCompassLayer` class, that is a subclass of `CAShapeLayer` which manages all other drawing layers. So all the customization code goes through this implementation. The above customization can be achieved by applying these changes:
+
 
 ### Swift
 ```swift
-compassWidget.notchImage = UIImage(named: "customNotchImage")!
-compassWidget.aircraftImage = UIImage(named: "customAircraftImage")!
-compassWidget.visionConeImage = UIImage(named: "customVisionConeImage")!
-compassWidget.northIconImage = UIImage(named: "customNorthIconImage")!
-compassWidget.homeIconImage = UIImage(named: "customHomeIconImage")!
+compass.compassLayer.northImage = UIImage(named: "CustomNorth")
+compass.compassLayer.notchImage = UIImage(named: "CustomNotch")
+compass.compassLayer.aircraftImage = UIImage(named: "CustomAircraftSymbol")
+compass.compassLayer.gimbalYawImage = UIImage(named: "CustomGimbalYaw")
+compass.compassLayer.homeImage = UIImage(named: "CustomHome")
 
-compassWidget.compassBackgroundColor = UIColor.purple
-compassWidget.horizonColor = UIColor.orange
-compassWidget.borderColor = UIColor.blue
-compassWidget.strokeColor = UIColor.green
+compass.compassLayer.yawColor = UIColor(red: 10.0, green: 238.0, blue: 139.0, alpha: 1.0)
+compass.compassLayer.invalidColor = UIColor(red: 231.0, green: 0.0, blue: 0.0, alpha: 1.0)
+compass.compassLayer.blinkColor = UIColor(red: 231.0, green: 0.0, blue: 0.0, alpha: 0.2)
 ```
 
 ###  Objective C
 ```objective-c
-compassWidget.notchImage = [UIImage imageNamed:@"customNotchImage"];
-compassWidget.aircraftImage = [UIImage imageNamed:@"customAircraftImage"];
-compassWidget.visionConeImage = [UIImage imageNamed:@"customVisionConeImage"];
-compassWidget.northIconImage = [UIImage imageNamed:@"customNorthIconImage"];
-compassWidget.homeIconImage = [UIImage imageNamed:@"customHomeIconImage"];
+compass.compassLayer.northImage = [UIImage imageNamed:@"CustomNorth"];
+compass.compassLayer.notchImage = [UIImage imageNamed:@"CustomNotch"];
+compass.compassLayer.aircraftImage = [UIImage imageNamed:@"CustomAircraftSymbol"];
+compass.compassLayer.gimbalYawImage = [UIImage imageNamed:@"CustomGimbalYaw"];
+compass.compassLayer.homeImage = [UIImage imageNamed:@"CustomHome"];
 
-compassWidget.compassBackgroundColor = [UIColor purpleColor];
-compassWidget.horizonColor = [UIColor orangeColor];
-compassWidget.borderColor = [UIColor blueColor];
-compassWidget.strokeColor = [UIColor greenColor];
+compass.compassLayer.yawColor = [UIColor colorWithRed:10.0 green:238.0 blue:139.0 alpha:1.0];
+compass.compassLayer.blinkColor = [UIColor colorWithRed:231.0 green:0.0 blue:0.0 alpha:0.2];
+compass.compassLayer.invalidColor = [UIColor colorWithRed:231.0 green:0.0 blue:0.0 alpha:1.0];
 ```
 
 ### Full list of properties
+
 <details>
 <summary markdown="span">List of the customizable properties</summary>
 
-* `compassBackgroundColor` - Current background color of the compass.
-* `horizonColor` - Current horizon color of the compass.
-* `borderColor` - Current border color of the compass.
-* `strokeColor` - Current stroke color of the compass.
-* `designSize` - Suggested design size of the widget, defaults to {87, 87}.
-* `innerPadding` - Inner padding size, defaults to 6.
-* `maskPaddingSize` - Mask padding size, defaults to 15.
-* `notchSize` - Size of notch, defaults to {8, 6}.
-* `notchImage` - Current image of notch.
-* `aircraftSize` - Size of aircraft icon, defaults to {15, 20}.
-* `aircraftImage` - Current image of aircraft icon.
-* `visionConeSize` - Size of vision cone icon, defaults to {35, 50}.
-* `visionConeImage` - Current image of vision cone icon.
-* `northIconSize` - Size of north icon, defaults to {10, 10}.
-* `northIconImage` - Current image of north icon.
-* `homeIconSize` - Size of home icon, defaults to {15, 15}.
-* `homeIconImage` - Current image of home icon.
+* `UIColor *compassBackgroundColor` - The background color of the compass widget.
+* `UIColor *horizonColor` - The background color used to display the attitude of the aircraft.
+* `UIColor *boundsColor` - The color of the border layer background.
+* `UIColor *lineColor` - The color for the crosshair lines.
+* `UIImage *notchImage` - The color for the notch image icon.
+* `UIImage *aircraftImage` - The color for the aircraft image icon.
+* `UIImage *gimbalYawImage` - The color for the gimbal's yaw image icon.
+* `UIImage *northImage` - The color for the north image icon.
+* `UIImage *homeImage` - The color for the home image icon.
+* `UIImage *rcImage` - The color for the remote control image icon.
+* `UIColor *notchBackgoundColor` - The background color for the notch image icon.
+* `UIColor *aircraftBackgoundColor` - The background color for the aircraft image icon.
+* `UIColor *gimbalYawBackgoundColor` - The background color for the gimbal's yaw image icon.
+* `UIColor *northBackgoundColor` - The background color for the north image icon.
+* `UIColor *homeBackgoundColor` - The background color for the home image icon.
+* `UIColor *rcBackgoundColor` - The background color for the remote control image icon.
+* `UIColor *yawColor` - The color for a normal yaw value.
+* `UIColor *blinkColor` - The color used when the blink animation is visible.
+* `UIColor *invalidColor` - The color for an invalid yaw color.
+* `CGSize designSize` - The size of the compass widget, by default {87, 87}.
+* `@property (nonatomic) CGFloat innerMargin` - The margin of the compass, by default 6.
+* `@property (nonatomic) CGFloat maskMargin` - The margin of the layer whose alpha channel is used to mask the layer’s content.
+* `@property (nonatomic) CGFloat radiusSize` - The distance in meters represented by the radius of the compass, by default 400.
+* `@property (nonatomic) CGFloat ringsInterDistance` - The interval distance in meters between lines, by default 100.
+* `@property (nonatomic) CGSize notchSize` - The aspect ratio of the notch icon image, by default {7, 7}
+* `@property (nonatomic) CGSize aircraftSize` - The aspect ratio of the aircraft icon image, by default {14, 22}
+* `@property (nonatomic) CGSize gimbalYawSize` - The aspect ratio of the gimbal's yaw image, by default {54, 65}
+* `@property (nonatomic) CGSize northIconSize` - The aspect ratio of the north icon image, by default {10, 10}
+* `@property (nonatomic) CGSize homeIconSize` - The aspect ratio of the home icon image, by default {12, 12}
+* `@property (nonatomic) CGSize rcIconSize` - The aspect ratio of the remote control image, by default {10, 10}
+
+</details>
+
+
+## Hooks
+
+The widget provides hooks for users to add functionality based on state changes in the widget. The Compass widget provides the following hooks
+1. `CompassModelState` - Provides hooks in events received by the widget from the widget model.
+  * `+ (instancetype)productConnected:(BOOL)isConnected` - Event when product is connected or disconnected.
+  * `+ (instancetype)compassStateUpdated:(DUXBetaCompassState *)state` - Event when the compass state is updated.
